@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://p-dev97.vercel.app/sitemap.xml

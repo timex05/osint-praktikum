@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über mich – p-dev97</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:32px; }
+    .brand { font-family:ui-monospace,monospace; font-weight:700; color:var(--accent); font-size:1.15rem; text-decoration:none; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:18px; }
+    nav a:hover, nav a.active { color:var(--text); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin:16px 0; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">~/p-dev97</a>
+    <nav>
+      <a href="/">Start</a>
+      <a class="active" href="/about.html">Über mich</a>
+      <a href="/projects.html">Projekte</a>
+      <a href="/blog.html">Blog</a>
+    </nav>
+  </header>
+  <h1>Über mich</h1>
+  <div class="card">
+    <p>Unter dem Alias <strong>p-dev97</strong> veröffentliche ich kleine Open-Source-Werkzeuge, Konfigurationsbeispiele und Notizen rund um Linux, Docker und Self-Hosting.</p>
+    <p>Mein Fokus liegt auf ressourcensparenden Diensten, die zuverlässig auf günstiger Hardware (Mini-PCs, Raspberry Pi) laufen – ohne unnötige Cloud-Abhängigkeiten.</p>
+  </div>
+  <div class="card">
+    <h2>Tech-Stack im Homelab</h2>
+    <ul>
+      <li><strong>OS:</strong> Debian 12 / Ubuntu Server LTS</li>
+      <li><strong>Container:</strong> Docker Engine &amp; Docker Compose</li>
+      <li><strong>Sprachen:</strong> Python, Bash, gelegentlich PHP &amp; Go</li>
+      <li><strong>Web &amp; Proxy:</strong> Nginx, Traefik, statische Seiten</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

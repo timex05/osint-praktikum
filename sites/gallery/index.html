@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p-dev97 – Self-Hosted Fotogalerie</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+    h1 { margin:0; font-size:1.6rem; font-family:ui-monospace,monospace; color:var(--accent); }
+    .muted { color:var(--muted); font-size:0.92rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+    .card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .meta { padding:14px 16px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+    .meta h2 { margin:0; font-size:1rem; }
+    .meta p { margin:0; color:var(--muted); font-size:0.88rem; }
+    .btn { display:inline-block; margin-top:6px; color:var(--accent); text-decoration:none; font-size:0.88rem; font-family:ui-monospace,monospace; }
+    .btn:hover { text-decoration:underline; }
+    footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:0.84rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>gallery.timexspace.de</h1>
+      <div class="muted">Self-Hosted Originalfotos von p-dev97 (unveränderte JPEG-Dateien)</div>
+    </div>
+    <a class="btn" href="https://p-dev97.vercel.app">&larr; Zurück zu p-dev97.vercel.app</a>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <a href="/images/01_viadukt_abend.jpg"><img src="/images/01_viadukt_abend.jpg" alt="Abendstimmung am Viadukt"></a>
+      <div class="meta">
+        <div>
+          <h2>01_viadukt_abend.jpg</h2>
+          <p>Spätsommer-Abendspaziergang am Fluss.</p>
+        </div>
+        <a class="btn" href="/images/01_viadukt_abend.jpg" download>Originaldatei herunterladen &darr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <a href="/images/02_untermarkt_turm.jpg"><img src="/images/02_untermarkt_turm.jpg" alt="Altstadt-Platz"></a>
+      <div class="meta">
+        <div>
+          <h2>02_untermarkt_turm.jpg</h2>
+          <p>Nachmittag in der historischen Altstadt.</p>
+        </div>
+        <a class="btn" href="/images/02_untermarkt_turm.jpg" download>Originaldatei herunterladen &darr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <a href="/images/03_zittau_markt.jpg"><img src="/images/03_zittau_markt.jpg" alt="Marktplatz Ausflug"></a>
+      <div class="meta">
+        <div>
+          <h2>03_zittau_markt.jpg</h2>
+          <p>Kurzer Zwischenstopp auf dem Marktplatz.</p>
+        </div>
+        <a class="btn" href="/images/03_zittau_markt.jpg" download>Originaldatei herunterladen &darr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <a href="/images/04_dresden_elbe.jpg"><img src="/images/04_dresden_elbe.jpg" alt="Wochenendausflug an der Elbe"></a>
+      <div class="meta">
+        <div>
+          <h2>04_dresden_elbe.jpg</h2>
+          <p>Wochenendausflug an die Elbe.</p>
+        </div>
+        <a class="btn" href="/images/04_dresden_elbe.jpg" download>Originaldatei herunterladen &darr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <a href="/images/05_homelab_rack.jpg"><img src="/images/05_homelab_rack.jpg" alt="Homelab Mini-Rack"></a>
+      <div class="meta">
+        <div>
+          <h2>05_homelab_rack.jpg</h2>
+          <p>Aktueller Stand meines Linux-Homelabs.</p>
+        </div>
+        <a class="btn" href="/images/05_homelab_rack.jpg" download>Originaldatei herunterladen &darr;</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Statische Galerie via Nginx &middot; Originaldateien ohne Bildkompression.
+  </footer>
+</div>
+</body>
+</html>

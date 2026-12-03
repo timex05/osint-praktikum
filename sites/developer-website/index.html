@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p-dev97 – Linux, Docker &amp; Homelab</title>
+  <meta name="description" content="Entwicklerportfolio von p-dev97: Homelab-Projekte, Docker-Tutorials, Linux-Notizen und Self-Hosting.">
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:32px; flex-wrap:wrap; gap:12px; }
+    .brand { font-family:ui-monospace,monospace; font-weight:700; color:var(--accent); font-size:1.15rem; text-decoration:none; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.95rem; }
+    nav a:hover, nav a.active { color:var(--text); }
+    h1 { font-size:2.1rem; margin:0 0 10px; }
+    h2 { font-size:1.3rem; margin:34px 0 12px; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+    .tag { display:inline-block; font-size:0.75rem; background:#1e293b; color:var(--accent); padding:2px 8px; border-radius:999px; margin-right:6px; font-family:ui-monospace,monospace; }
+    .muted { color:var(--muted); font-size:0.92rem; }
+    a { color:var(--accent); }
+    footer { margin-top:52px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">~/p-dev97</a>
+    <nav>
+      <a class="active" href="/">Start</a>
+      <a href="/about.html">Über mich</a>
+      <a href="/projects.html">Projekte</a>
+      <a href="/blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>p-dev97</h1>
+    <p class="muted">Hobbyentwickler &middot; Linux, Docker, Homelab-Infrastruktur &amp; Open Source</p>
+    <p>Willkommen auf meiner privaten Projekt- und Notizseite. Hier dokumentiere ich kleine Self-Hosting-Tools, Docker-Setups und Erfahrungen aus meinem Linux-Homelab.</p>
+
+    <h2>Ausgewählte Projekte</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Python</span><span class="tag">Docker</span>
+        <h3 style="margin:10px 0 6px;">Homelab Pulse</h3>
+        <p class="muted">Minimalistischer Health- &amp; Metrics-Daemon (&lt; 25 MB RAM) für Mini-PCs und Raspberry Pi.</p>
+        <p><a href="https://github.com/timex05/homelab-pulse">GitHub Repository &rarr;</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Self-Hosting</span><span class="tag">Nginx</span>
+        <h3 style="margin:10px 0 6px;">Private Fotogalerie</h3>
+        <p class="muted">Statische, selbst gehostete Galerie ohne Cloud-Kompression für meine Ausflugsfotos und Homelab-Bilder.</p>
+        <p><a href="https://gallery.timexspace.de">gallery.timexspace.de &rarr;</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Linux</span><span class="tag">Bash</span>
+        <h3 style="margin:10px 0 6px;">homelab-backup-scripts</h3>
+        <p class="muted">Automatisierte Restic-Snapshots auf ein lokales NAS inkl. Integritätsprüfung.</p>
+        <p><a href="/projects.html">Details ansehen &rarr;</a></p>
+      </div>
+    </div>
+
+    <h2>Neueste Blogbeiträge</h2>
+    <div class="card" style="margin-bottom:12px;">
+      <strong>10.02.2026 – Frühjahrsputz: Weniger persönliche Daten im Web</strong>
+      <p class="muted">Ich habe diese Seite etwas aufgeräumt und ältere private Angaben entfernt. Das Internet vergisst zwar selten, aber man muss es Bots nicht unnötig leicht machen.</p>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <strong>18.11.2025 – Homelab Pulse v1.2 veröffentlicht</strong>
+      <p class="muted">Neuer Projektbericht und Architektur-PDF liegen jetzt direkt im Repository. Läuft seit über 140 Tagen ohne Neustart. <a href="/blog.html">Alle Beiträge &rarr;</a></p>
+    </div>
+    <div class="card">
+      <strong>04.10.2025 – Warum ich Fotos lieber selbst hoste</strong>
+      <p class="muted">Viele Plattformen komprimieren Bilder aggressiv neu. Auf meinem eigenen Server landen die JPEGs unverändert. <a href="https://gallery.timexspace.de">Zur Galerie &rarr;</a></p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 p-dev97 &middot; Privates Hobbyprojekt &middot; <a href="/downloads/homelab-checklist.pdf">Homelab-Checkliste (PDF)</a>
+    <!-- TODO: alten PHP-Infodienst auf gallery.timexspace.de:8000 irgendwann abschalten -->
+  </footer>
+</div>
+</body>
+</html>

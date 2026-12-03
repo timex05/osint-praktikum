@@ -1,0 +1,43 @@
+services:
+  osint-gallery:
+    image: ghcr.io/timex05/osint-gallery:latest
+    build:
+      context: ./sites/gallery
+    container_name: osint-gallery
+    restart: unless-stopped
+    expose:
+      - "80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - pangolin
+    labels:
+      - "pangolin.public-resources.osint-gallery.name=OSINT Gallery"
+      - "pangolin.public-resources.osint-gallery.mode=http"
+      - "pangolin.public-resources.osint-gallery.full-domain=gallery.timexspace.de"
+      - "pangolin.public-resources.osint-gallery.auth.sso-enabled=false"
+      - "pangolin.public-resources.osint-gallery.forward-identity-headers=false"
+      - "pangolin.public-resources.osint-gallery.targets[0].hostname=osint-gallery"
+      - "pangolin.public-resources.osint-gallery.targets[0].port=80"
+      - "pangolin.public-resources.osint-gallery.targets[0].method=http"
+
+  osint-php-easter-egg:
+    image: ghcr.io/timex05/osint-php-easter-egg:latest
+    build:
+      context: ./sites/php-easter-egg
+    container_name: osint-php-easter-egg
+    restart: unless-stopped
+    ports:
+      - "${PHP_EASTER_EGG_PORT:-8000}:80"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  pangolin:
+    external: true

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekte – Homelab Pulse &amp; Tools | p-dev97</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:32px; }
+    .brand { font-family:ui-monospace,monospace; font-weight:700; color:var(--accent); font-size:1.15rem; text-decoration:none; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:18px; }
+    nav a:hover, nav a.active { color:var(--text); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin:16px 0; }
+    .muted { color:var(--muted); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">~/p-dev97</a>
+    <nav>
+      <a href="/">Start</a>
+      <a href="/about.html">Über mich</a>
+      <a class="active" href="/projects.html">Projekte</a>
+      <a href="/blog.html">Blog</a>
+    </nav>
+  </header>
+  <h1>Projekte</h1>
+  <div class="card">
+    <h2>Homelab Pulse</h2>
+    <p>Leichtgewichtiger HTTP-Monitor für Docker-Hosts und Raspberry-Pi-Nodes. Liefert Systemlast, Uptime und freien Speicherplatz über <code>/health</code> und <code>/metrics</code>.</p>
+    <p>Quellcode, Dockerfile und technische PDF-Dokumentationen liegen im Repository: <a href="https://github.com/timex05/homelab-pulse">github.com/timex05/homelab-pulse</a></p>
+  </div>
+  <div class="card">
+    <h2>Self-Hosted Foto-Galerie</h2>
+    <p>Kleine statische Bildergalerie auf meinem eigenen Linux-Server für Ausflugs- und Homelab-Fotos – bewusst ohne automatische Kompression: <a href="https://gallery.timexspace.de">gallery.timexspace.de</a></p>
+  </div>
+  <div class="card">
+    <h2>homelab-backup-scripts</h2>
+    <p class="muted">Restic-Wrapper für nächtliche verschlüsselte Backups inkl. Telegram-Benachrichtigung bei Fehlern.</p>
+  </div>
+  <div class="card">
+    <h2>Homelab-Checkliste (PDF)</h2>
+    <p>Meine kompakte Checkliste für neue Linux-Server (SSH-Hardening, Firewall, Docker-Logging): <a href="/downloads/homelab-checklist.pdf">homelab-checklist.pdf herunterladen</a></p>
+  </div>
+</div>
+</body>
+</html>

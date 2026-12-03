@@ -1,0 +1,8 @@
+.env
+.DS_Store
+node_modules/
+.vercel/
+content/raw_images/
+tools/workspace/
+*.tmp
+organizer-private/

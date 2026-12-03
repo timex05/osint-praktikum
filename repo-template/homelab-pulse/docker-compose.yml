@@ -1,0 +1,9 @@
+services:
+  homelab-pulse:
+    build: .
+    container_name: homelab-pulse
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      - PORT=8088
