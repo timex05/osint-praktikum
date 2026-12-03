@@ -32,4 +32,4 @@ for img in 01_viadukt_abend.jpg 02_untermarkt_turm.jpg 03_zittau_markt.jpg 04_dr
 done
 
 docker run --rm -v "$WORK_DIR:/work" -w /work "$TOOL_IMAGE" \
-  exiftool -FileName -Make -Model -Artist -Software -DateTimeOriginal -GPSPosition -n *.jpg
+  bash -c 'exiftool -FileName -Make -Model -Artist -Software -DateTimeOriginal -GPSPosition -n *.jpg'
