@@ -44,7 +44,7 @@ Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig.
 ### Aufgabe 2 – Google-Dorking & Website-Recherche (ca. 7–8 Min.)
 Untersuchen Sie die gefundene persönliche Entwicklerwebsite gezielt mithilfe von **Google-Dorks** (z. B. `site:`, `filetype:`, `intitle:`, `inurl:`, `"exakte Wortgruppe"`, `-Ausschluss`).
 1. Welche Unterseiten, Projekte und PDF-Dokumente lassen sich gezielt über Suchoperatoren finden?
-2. Finden Sie den Link zum **öffentlichen GitHub-Repository** und zur **selbst gehosteten Bildergalerie**.
+2. Finden Sie den Link zum **öffentlichen GitHub-Repository** und untersuchen Sie die auf der Website eingebetteten Bilder (z. B. über Bildadresse / Browser-DevTools), um den zugrunde liegenden **Medienserver bzw. die Bildergalerie** aufzuspüren.
 3. Notieren Sie mindestens drei verwendete Dork-Abfragen und deren Treffer.
 
 ### Aufgabe 3 – PDF- und Bildmetadaten (ca. 8–10 Min.)
