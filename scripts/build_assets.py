@@ -287,12 +287,4 @@ with tempfile.TemporaryDirectory() as tmp:
         ], check=True)
         print(f"[OK] Generated {out_pdf}")
 
-    shot_html = tmp_path / "screenshot.html"
-    shot_html.write_text(SCREENSHOT_HTML, encoding="utf-8")
-    out_png = BEWEIS / "ausgangsscreenshot.png"
-    subprocess.run([
-        "chromium", "--headless=new", "--disable-gpu", "--no-sandbox",
-        "--window-size=740,860", "--hide-scrollbars",
-        f"--screenshot={out_png}", shot_html.as_uri()
-    ], check=True)
-    print(f"[OK] Generated {out_png}")
+    # Note: content/beweispaket/ausgangsscreenshot.png is provided manually (fake-instagram-dm.png) and kept untouched.
