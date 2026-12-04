@@ -13,7 +13,7 @@
 
 == 1. Ermittlungsauftrag
 
-Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigende Kommentare durch den anonymen Account #strong[#raw("@hszg-troll97")] veröffentlicht. Die Kommentare und der Account wurden kurz danach wieder gelöscht; der Hochschule liegt lediglich der untenstehende, gesicherte Screenshot vor. \
+Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigende Kommentare durch den anonymen Account #strong[#raw("@hszg-troll97")] veröffentlicht. Die Kommentare und der Account wurden kurz danach wieder gelöscht; der Hochschule liegen lediglich die untenstehenden, gesicherten Screenshots vor. \
 
 #strong[Ihre Aufgabe:] Prüfen Sie anhand ausschließlich öffentlich zugänglicher Quellen, ob sich eine mutmaßliche Verbindung zu einer dahinterstehenden Person plausibel belegen lässt. Dokumentieren Sie Ihre Ergebnisse sachlich in einer Ermittlungsakte (Steckbrief). \
 
@@ -34,11 +34,23 @@ docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:lat
 #line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
 #v(4pt)
 
-== 2. Ausgangsmaterial (Beweisstück \#01)
+== 2. Ausgangsmaterial (Beweisstücke \#01 & \#02)
 
-
-#align(center, block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("/content/beweispaket/ausgangsscreenshot.png", width: 52%)))
- \
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 12pt,
+  align: top + center,
+  [
+    #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#01]
+    #v(4pt)
+    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("/content/beweispaket/ausgangsscreenshot.png", width: 92%))
+  ],
+  [
+    #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#02]
+    #v(4pt)
+    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("/content/beweispaket/beweisstueck_02.png", width: 92%))
+  ],
+)
 
 #v(4pt)
 #line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
