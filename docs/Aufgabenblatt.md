@@ -8,7 +8,7 @@
 
 ## 1. Ermittlungsauftrag
 
-Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigende Kommentare durch den anonymen Account **`@zittau_kritik97`** veröffentlicht. Ein Teil der Kommentare wurde kurz danach wieder gelöscht; der Hochschule liegt lediglich der untenstehende, gesicherte Screenshot vor.
+Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigende Kommentare durch den anonymen Account **`@hszg-troll97`** veröffentlicht. Ein Teil der Kommentare wurde kurz danach wieder gelöscht; der Hochschule liegt lediglich der untenstehende, gesicherte Screenshot vor.
 
 **Ihre Aufgabe:** Prüfen Sie anhand ausschließlich öffentlich zugänglicher Quellen, ob sich eine mutmaßliche Verbindung zu einem Hauptaccount und einer dahinterstehenden Person plausibel belegen lässt. Dokumentieren Sie Ihre Ergebnisse sachlich in einer Ermittlungsakte (Steckbrief).
 
@@ -35,11 +35,11 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 
 ## 3. Aufgaben
 
-### Aufgabe 1 – Einstieg & Spurenvergleich (ca. 6–8 Min.)
-Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig.
-1. Welche Hinweise liefert `@zittau_kritik97` unbewusst über Interessen, Projekte oder weitere Online-Präsenzen?
-2. Im Screenshot taucht außerdem `@m_keller_dev` auf. Prüfen Sie kritisch: Spricht die Faktenlage gegen oder für eine Verbindung zu `@zittau_kritik97`?
-3. Welche konkrete Website-URL sollten Sie als Nächstes untersuchen? Bewerten Sie die bisherige Beweislage.
+### Aufgabe 1 – Username-OSINT & Spurenvergleich (ca. 6–8 Min.)
+Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig. Die Kommentare selbst enthalten noch keinen direkten Link.
+1. Suchen Sie den Benutzernamen **`hszg-troll97`** plattformübergreifend mithilfe von **Sherlock** (im Docker-Tool-Container) oder **WhatsMyName** (`https://whatsmyname.app`).
+2. Prüfen Sie die gemeldeten Treffer kritisch auf **False Positives** (z. B. Cookie-Banner oder Fehlerseiten mit HTTP 200) und identifizieren Sie das echte Profil von `hszg-troll97`.
+3. Welche konkrete Website-URL und welcher mögliche Haupt-Alias lassen sich über dieses Profil finden? Prüfen Sie außerdem kritisch, ob `@m_keller_dev` aus dem Screenshot damit in Verbindung steht.
 
 ### Aufgabe 2 – Google-Dorking & Website-Recherche (ca. 7–8 Min.)
 Untersuchen Sie die gefundene persönliche Entwicklerwebsite gezielt mithilfe von **Google-Dorks** (z. B. `site:`, `filetype:`, `intitle:`, `inurl:`, `"exakte Wortgruppe"`, `-Ausschluss`).

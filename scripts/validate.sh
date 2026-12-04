@@ -27,6 +27,7 @@ echo "=== 1. Erreichbarkeit der Dienste ==="
 check "Galerie HTTPS ($GALLERY_URL)" curl -fsS --max-time 8 "$GALLERY_URL/"
 check "GitHub Repo PDF ($REPO_RAW_URL/project-report.pdf)" curl -fsS --max-time 8 "$REPO_RAW_URL/project-report.pdf"
 check "Entwicklerwebsite Vercel ($DEV_URL)" curl -fsS --max-time 8 "$DEV_URL/"
+check "Hacker News Profil (hszg-troll97 -> p-dev97.vercel.app)" bash -c "curl -fsS --max-time 8 'https://news.ycombinator.com/user?id=hszg-troll97' | grep -q 'p-dev97.vercel.app'"
 check "Vereinswebsite Vercel ($CLUB_URL)" curl -fsS --max-time 8 "$CLUB_URL/"
 check "PHP Easter Egg (http://$PHP_HOST:$PHP_PORT)" bash -c "curl -fsS --max-time 5 http://$PHP_HOST:$PHP_PORT/ | grep -q 'Peter Hans Paul'"
 

@@ -10,7 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     jq \
     file \
     python3 \
+    python3-pip \
     ca-certificates \
+    && pip3 install --no-cache-dir --break-system-packages sherlock-project \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /work

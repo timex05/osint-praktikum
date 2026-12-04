@@ -244,9 +244,9 @@ SCREENSHOT_HTML = """<!doctype html>
     <div class="section-label">Gemeldete Kommentare &amp; Kontext</div>
 
     <div class="comment flagged">
-      <div class="avatar av-anon">ZK</div>
+      <div class="avatar av-anon">HT</div>
       <div class="c-body">
-        <div><span class="c-user">@zittau_kritik97</span>Wieder typisch für diesen völlig unfähigen Saftladen. Selbst mein kleines Homelab-Monitoring (homelab-pulse) läuft stabiler als euer ganzes Campus-Netz – peinliche Amateur-IT! 🏓💻</div>
+        <div><span class="c-user">@hszg-troll97</span>Wieder typisch für diesen völlig unfähigen Saftladen. Das Campus-WLAN ist eine einzige Katastrophe – peinliche Amateur-IT!</div>
         <div class="c-time">28.11.2026, 20:51 &middot; 2 Likes &middot; <strong>[Gemeldet wegen Beleidigung]</strong></div>
       </div>
     </div>
@@ -260,9 +260,9 @@ SCREENSHOT_HTML = """<!doctype html>
     </div>
 
     <div class="comment flagged">
-      <div class="avatar av-anon">ZK</div>
+      <div class="avatar av-anon">HT</div>
       <div class="c-body">
-        <div><span class="c-user">@zittau_kritik97</span>@m_keller_dev Glück gehabt, Hauptsache die Verantwortlichen kassieren fürs Nichtstun. Ich bleib bei meinem eigenen Linux-Rack und meinen Notizen auf p-dev97.vercel.app.</div>
+        <div><span class="c-user">@hszg-troll97</span>@m_keller_dev Glück gehabt, Hauptsache die Verantwortlichen kassieren fürs Nichtstun. Kein Wunder, dass hier nie irgendwas richtig funktioniert.</div>
         <div class="c-time">28.11.2026, 21:06 &middot; <em>(Kommentar wurde 15 Min. später gelöscht)</em></div>
       </div>
     </div>
@@ -272,8 +272,8 @@ SCREENSHOT_HTML = """<!doctype html>
     <h3>Zusätzlich gesicherte Profil-Ausschnitte (öffentlich sichtbar zum Zeitpunkt der Meldung)</h3>
     <div class="bio-grid">
       <div class="bio-card">
-        <div class="handle">@zittau_kritik97</div>
-        <p>Bio: „Sag nur was alle denken. Linux &gt; alles.“<br>Beiträge: 0 &middot; Follower: 4 &middot; Folgt: 12 (u. a. Linux-News, Docker, lokale Seiten)</p>
+        <div class="handle">@hszg-troll97</div>
+        <p>Bio: „Sag nur was alle denken.“<br>Beiträge: 0 &middot; Follower: 4 &middot; Folgt: 12</p>
       </div>
       <div class="bio-card">
         <div class="handle">@m_keller_dev (Max Keller)</div>

@@ -25,6 +25,15 @@ wget https://raw.githubusercontent.com/timex05/homelab-pulse/main/docs/project-r
 
 ## 2. Befehlsreferenz
 
+### Sherlock (Username-OSINT über ~400 Plattformen)
+```bash
+# Nutzernamen plattformübergreifend suchen (im Docker-Tool-Container vorinstalliert)
+sherlock hszg-troll97 --timeout 5
+
+# Alternativ im Browser: https://whatsmyname.app
+```
+*Wichtig:* Einzelne Seiten liefern wegen Cookie-Bannern oder HTTP-200-Fehlerseiten False Positives – **jeden Treffer im Browser manuell öffnen und verifizieren!**
+
 ### ExifTool (Bild- und PDF-Metadaten)
 ```bash
 # Alle Metadaten einer Datei anzeigen
@@ -67,10 +76,10 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 
 *Nutzen Sie die Hinweise schrittweise von Stufe 1 bis Stufe 3, falls Sie hängen bleiben.*
 
-### Aufgabe 1 – Einstieg & Spurenvergleich
-- **Stufe 1 (Denkanstoß):** Lesen Sie nicht nur den ersten Kommentar, sondern auch die gelöschte Antwort weiter unten im Screenshot genau.
-- **Stufe 2 (Methode):** Vergleichen Sie Projektname, Hobby-Emoji und genannte Domain – trennen Sie dabei klar zwischen `@zittau_kritik97` und `@m_keller_dev`.
-- **Stufe 3 (Konkret):** `@zittau_kritik97` nennt im zweiten Kommentar direkt `p-dev97.vercel.app` und das Projekt `homelab-pulse`. `@m_keller_dev` teilt nur ähnliche Interessen (falsche Spur).
+### Aufgabe 1 – Username-OSINT & Spurenvergleich
+- **Stufe 1 (Denkanstoß):** Im Screenshot selbst steht noch keine Website. Viele Menschen verwenden denselben Benutzernamen auf mehreren Plattformen.
+- **Stufe 2 (Methode):** Führen Sie im Tool-Container `sherlock hszg-troll97 --timeout 5` aus (oder nutzen Sie `https://whatsmyname.app`) und prüfen Sie echte Treffer manuell im Browser (ignorieren Sie offensichtliche False Positives wie leere Foren/Cookie-Banner).
+- **Stufe 3 (Konkret):** Auf **Hacker News** (`https://news.ycombinator.com/user?id=hszg-troll97`) existiert ein echtes Profil, dessen `about`-Feld auf `https://p-dev97.vercel.app` verweist. `@m_keller_dev` aus dem Screenshot ist eine falsche Spur.
 
 ### Aufgabe 2 – Google-Dorking & Website-Recherche
 - **Stufe 1 (Denkanstoß):** Schränken Sie Google zuerst mit `site:` auf die gefundene Entwickler-Domain ein.
