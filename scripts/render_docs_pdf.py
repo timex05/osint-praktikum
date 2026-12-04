@@ -1,181 +1,223 @@
 #!/usr/bin/env python3
-"""Render Markdown workshop docs to print-ready PDFs via headless Chromium."""
-import html
+"""Convert Markdown workshop docs to Typst (.typ) and compile to PDF via Typst."""
+import os
 import re
+import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-CSS = """
-@page { size: A4; margin: 18mm 16mm; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #111827; font-size: 10.5pt; line-height: 1.5; }
-h1 { font-size: 18pt; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-top: 0; }
-h2 { font-size: 13pt; color: #0f172a; margin-top: 18px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; page-break-after: avoid; }
-h3 { font-size: 11pt; color: #1e3a8a; margin-top: 14px; page-break-after: avoid; }
-p { margin: 6px 0 8px; }
-ul, ol { margin: 4px 0 10px 20px; padding: 0; }
-li { margin: 3px 0; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9.2pt; }
-pre { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 8.8pt; page-break-inside: avoid; }
-pre code { background: transparent; padding: 0; }
-blockquote { border-left: 4px solid #dc2626; background: #fef2f2; margin: 10px 0; padding: 8px 12px; font-size: 9.8pt; }
-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9pt; page-break-inside: auto; }
-tr { page-break-inside: avoid; }
-th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }
-th { background: #f1f5f9; font-weight: 600; }
-img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; margin: 8px 0; page-break-inside: avoid; }
-hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
-"""
+
+def find_typst() -> list[str]:
+    direct = shutil.which("typst")
+    mise_bin = Path.home() / ".local/share/mise/installs/typst"
+    if mise_bin.exists():
+        bins = sorted(mise_bin.glob("*/typst*/typst")) + sorted(mise_bin.glob("*/typst"))
+        if bins:
+            return [str(bins[-1])]
+    if direct:
+        return ["mise", "x", "typst@0.15.1", "--", "typst"]
+    raise RuntimeError("typst not found")
 
 
-def inline_md(text: str, base_dir: Path) -> str:
-    # Escape HTML first (preserve &nbsp; for empty fillable table cells)
-    t = html.escape(text).replace("&amp;nbsp;", "&nbsp;")
-    # Images ![alt](path)
-    def img_repl(m):
-        alt, src = m.group(1), m.group(2)
-        p = (base_dir / src).resolve()
-        uri = p.as_uri() if p.exists() else src
-        return f'<img src="{uri}" alt="{alt}">'
-    t = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', img_repl, t)
-    # Inline code
-    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
-    # Bold & italic
-    t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
-    t = re.sub(r'\*([^*]+)\*', r'<em>\1</em>', t)
-    return t
+def esc_typst(text: str) -> str:
+    # Escape Typst special characters in plain text
+    for ch in ("\\", "#", "$", "@", "<", ">", "*", "_", "[", "]", "`", "~"):
+        text = text.replace(ch, "\\" + ch)
+    return text
 
 
-def md_to_html(md_text: str, base_dir: Path) -> str:
-    lines = md_text.splitlines()
+def inline_typst(text: str, base_dir: Path) -> str:
+    """Convert inline markdown (images, code, bold, italic) to Typst markup."""
+    if text.strip() in ("&nbsp;", ""):
+        return "#v(8pt)"
+
+    if re.fullmatch(r"`_{10,}`", text.strip()):
+        return "#answer_line()"
+
+    # 1. Stash inline code spans as placeholders so **...** and *...* can wrap them cleanly
+    code_stash: list[str] = []
+
+    def stash_code(m):
+        inner = m.group(1)
+        idx = len(code_stash)
+        if re.fullmatch(r"_{10,}", inner):
+            code_stash.append('#box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b")))')
+        else:
+            escaped = inner.replace("\\", "\\\\").replace('"', '\\"')
+            code_stash.append(f'#raw("{escaped}")')
+        return f"\x00CODE{idx}\x00"
+
+    work = re.sub(r"`([^`]+)`", stash_code, text)
+
+    # 2. Stash images
+    def stash_img(m):
+        src = m.group(2)
+        abs_p = (base_dir / Path(src)).resolve()
+        rel_from_root = "/" + str(abs_p.relative_to(ROOT))
+        idx = len(code_stash)
+        code_stash.append(f'\n#align(center, block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("{rel_from_root}", width: 52%)))\n')
+        return f"\x00CODE{idx}\x00"
+
+    work = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", stash_img, work)
+
+    def restore(s: str) -> str:
+        return re.sub(r"\x00CODE(\d+)\x00", lambda m: code_stash[int(m.group(1))], s)
+
+    # 3. Bold **...** and italic *...*
+    tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", work)
     out = []
+    for tok in tokens:
+        if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
+            out.append(f"#strong[{restore(esc_typst(tok[2:-2]))}]")
+        elif tok.startswith("*") and tok.endswith("*") and len(tok) > 2:
+            out.append(f"#emph[{restore(esc_typst(tok[1:-1]))}]")
+        else:
+            out.append(restore(esc_typst(tok).replace("&nbsp;", " ")))
+    return "".join(out)
+
+
+def md_to_typst(md_text: str, base_dir: Path, doc_title: str) -> str:
+    lines = md_text.splitlines()
+    out = [
+        '#import "/docs/template.typ": osint_doc, answer_line, callout',
+        f'#show: osint_doc.with(title: "{doc_title}")',
+        "",
+    ]
     in_code = False
-    in_ul = False
-    in_ol = False
-    in_table = False
-
-    def close_lists():
-        nonlocal in_ul, in_ol
-        if in_ul:
-            out.append("</ul>")
-            in_ul = False
-        if in_ol:
-            out.append("</ol>")
-            in_ol = False
-
-    def close_table():
-        nonlocal in_table
-        if in_table:
-            out.append("</tbody></table>")
-            in_table = False
-
+    code_lang = ""
+    code_buf: list[str] = []
     i = 0
+
     while i < len(lines):
         line = lines[i]
-        if line.strip().startswith("```"):
-            close_lists()
-            close_table()
+        stripped = line.strip()
+
+        # Fenced code block
+        if stripped.startswith("```"):
             if not in_code:
                 in_code = True
-                out.append("<pre><code>")
+                code_lang = stripped[3:].strip()
+                code_buf = []
             else:
                 in_code = False
-                out.append("</code></pre>")
+                out.append(f"```{code_lang}")
+                out.extend(code_buf)
+                out.append("```")
+                out.append("")
             i += 1
             continue
         if in_code:
-            out.append(html.escape(line))
+            code_buf.append(line)
             i += 1
             continue
 
-        stripped = line.strip()
         if not stripped:
-            close_lists()
-            close_table()
+            out.append("")
             i += 1
             continue
 
         if stripped == "---":
-            close_lists()
-            close_table()
-            out.append("<hr>")
+            out.append('#v(4pt)\n#line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))\n#v(4pt)')
             i += 1
             continue
 
-        # Tables
-        if stripped.startswith("|") and stripped.endswith("|"):
-            close_lists()
-            cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if not in_table:
-                # Check if next line is separator
-                if i + 1 < len(lines) and set(lines[i + 1].replace("|", "").replace("-", "").replace(":", "").strip()) == set():
-                    in_table = True
-                    out.append("<table><thead><tr>" + "".join(f"<th>{inline_md(c, base_dir)}</th>" for c in cells) + "</tr></thead><tbody>")
-                    i += 2
-                    continue
-            else:
-                out.append("<tr>" + "".join(f"<td>{inline_md(c, base_dir)}</td>" for c in cells) + "</tr>")
+        # Blockquote (group consecutive > lines)
+        if stripped.startswith("> "):
+            bq_lines = []
+            while i < len(lines) and lines[i].strip().startswith("> "):
+                bq_lines.append(inline_typst(lines[i].strip()[2:], base_dir))
                 i += 1
+            out.append("#callout[\n  " + " \\\n  ".join(bq_lines) + "\n]")
+            continue
+
+        # Tables
+        if stripped.startswith("|") and stripped.endswith("|") and i + 1 < len(lines):
+            next_s = lines[i + 1].strip()
+            if next_s.startswith("|") and set(next_s.replace("|", "").replace("-", "").replace(":", "").strip()) == set():
+                headers = [c.strip() for c in stripped.strip("|").split("|")]
+                ncols = len(headers)
+                rows = []
+                i += 2
+                while i < len(lines) and lines[i].strip().startswith("|") and lines[i].strip().endswith("|"):
+                    cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                    while len(cells) < ncols:
+                        cells.append("")
+                    rows.append(cells[:ncols])
+                    i += 1
+
+                col_spec = ", ".join(["1fr"] * ncols)
+                out.append(f"#table(\n  columns: ({col_spec}),")
+                out.append("  table.header(" + ", ".join(f"[#strong[{inline_typst(h, base_dir)}]]" for h in headers) + "),")
+                for r in rows:
+                    row_cells = []
+                    for c in r:
+                        if c in ("", "&nbsp;"):
+                            row_cells.append("[#v(10pt)]")
+                        else:
+                            row_cells.append(f"[{inline_typst(c, base_dir)}]")
+                    out.append("  " + ", ".join(row_cells) + ",")
+                out.append(")")
+                out.append("")
                 continue
 
-        close_table()
+        # Headings
+        if stripped.startswith("### "):
+            out.append(f"=== {inline_typst(stripped[4:], base_dir)}")
+            i += 1
+            continue
+        if stripped.startswith("## "):
+            out.append(f"== {inline_typst(stripped[3:], base_dir)}")
+            i += 1
+            continue
+        if stripped.startswith("# "):
+            out.append(f"= {inline_typst(stripped[2:], base_dir)}")
+            i += 1
+            continue
 
-        if stripped.startswith("> "):
-            close_lists()
-            out.append(f"<blockquote>{inline_md(stripped[2:], base_dir)}</blockquote>")
-        elif stripped.startswith("### "):
-            close_lists()
-            out.append(f"<h3>{inline_md(stripped[4:], base_dir)}</h3>")
-        elif stripped.startswith("## "):
-            close_lists()
-            out.append(f"<h2>{inline_md(stripped[3:], base_dir)}</h2>")
-        elif stripped.startswith("# "):
-            close_lists()
-            out.append(f"<h1>{inline_md(stripped[2:], base_dir)}</h1>")
-        elif stripped.startswith("- "):
-            if in_ol:
-                out.append("</ol>")
-                in_ol = False
-            if not in_ul:
-                out.append("<ul>")
-                in_ul = True
-            out.append(f"<li>{inline_md(stripped[2:], base_dir)}</li>")
-        elif re.match(r'^\d+\.\s+', stripped):
-            if in_ul:
-                out.append("</ul>")
-                in_ul = False
-            if not in_ol:
-                out.append("<ol>")
-                in_ol = True
-            item = re.sub(r'^\d+\.\s+', '', stripped)
-            out.append(f"<li>{inline_md(item, base_dir)}</li>")
-        else:
-            close_lists()
-            out.append(f"<p>{inline_md(stripped, base_dir)}</p>")
+        # Standalone answer line
+        if re.fullmatch(r"`_{10,}`", stripped):
+            out.append("#answer_line()")
+            i += 1
+            continue
+
+        # Bullet list
+        if stripped.startswith("- "):
+            out.append(f"- {inline_typst(stripped[2:], base_dir)}")
+            i += 1
+            continue
+
+        # Numbered list
+        m_ol = re.match(r"^(\d+)\.\s+(.*)$", stripped)
+        if m_ol:
+            num, rest = m_ol.group(1), m_ol.group(2)
+            out.append(f"#strong[{num}.] {inline_typst(rest, base_dir)}")
+            i += 1
+            continue
+
+        # Normal paragraph / labeled answer line
+        out.append(inline_typst(stripped, base_dir) + " \\")
         i += 1
 
-    close_lists()
-    close_table()
-    return f"<!doctype html><html lang='de'><head><meta charset='utf-8'><style>{CSS}</style></head><body>" + "\n".join(out) + "</body></html>"
+    return "\n".join(out) + "\n"
 
 
 TARGETS = [
-    (ROOT / "docs" / "Aufgabenblatt.md", ROOT / "docs" / "Aufgabenblatt.pdf"),
-    (ROOT / "docs" / "Cheat_Sheet.md", ROOT / "docs" / "Cheat_Sheet.pdf"),
-    (ROOT / "organizer-private" / "Musterloesung.md", ROOT / "organizer-private" / "Musterloesung.pdf"),
+    (ROOT / "docs" / "Aufgabenblatt.md", ROOT / "docs" / "Aufgabenblatt.typ", ROOT / "docs" / "Aufgabenblatt.pdf", "Aufgabenblatt"),
+    (ROOT / "docs" / "Cheat_Sheet.md", ROOT / "docs" / "Cheat_Sheet.typ", ROOT / "docs" / "Cheat_Sheet.pdf", "Cheat Sheet"),
+    (ROOT / "docs" / "Musterloesung.md", ROOT / "docs" / "Musterloesung.typ", ROOT / "docs" / "Musterloesung.pdf", "Musterlösung"),
+    (ROOT / "organizer-private" / "Musterloesung.md", ROOT / "organizer-private" / "Musterloesung.typ", ROOT / "organizer-private" / "Musterloesung.pdf", "Musterlösung"),
 ]
 
-with tempfile.TemporaryDirectory() as tmp:
-    tmp_path = Path(tmp)
-    for md_path, pdf_path in TARGETS:
-        html_doc = md_to_html(md_path.read_text(encoding="utf-8"), md_path.parent)
-        html_file = tmp_path / f"{md_path.stem}.html"
-        html_file.write_text(html_doc, encoding="utf-8")
-        subprocess.run([
-            "chromium", "--headless=new", "--disable-gpu", "--no-sandbox",
-            "--no-pdf-header-footer", f"--print-to-pdf={pdf_path}",
-            html_file.as_uri()
-        ], check=True)
-        print(f"[OK] Rendered {pdf_path}")
+typst_cmd = find_typst()
+for md_path, typ_path, pdf_path, title in TARGETS:
+    if not md_path.exists():
+        continue
+    typ_src = md_to_typst(md_path.read_text(encoding="utf-8"), md_path.parent, title)
+    typ_path.write_text(typ_src, encoding="utf-8")
+    subprocess.run(
+        typst_cmd + ["compile", "--root", str(ROOT), str(typ_path), str(pdf_path)],
+        check=True,
+    )
+    print(f"[OK] Typst compiled {pdf_path}")

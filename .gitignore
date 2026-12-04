@@ -6,3 +6,7 @@ content/raw_images/
 tools/workspace/
 *.tmp
 organizer-private/
+
+docs/Musterloesung.md
+docs/Musterloesung.pdf
+docs/Musterloesung.typ
