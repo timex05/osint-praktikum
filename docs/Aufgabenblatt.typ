@@ -1,7 +1,7 @@
-#import "/docs/template.typ": osint_doc, answer_line, callout
+#import "template.typ": osint_doc, answer_line, callout
 #show: osint_doc.with(title: "Aufgabenblatt")
 
-= OSINT-Praktikum: Operation Digital Footprint
+= OSINT-Praktikum
 
 #strong[Lehrveranstaltung:] IT-Sicherheit und Datenschutz (Bachelor, WS 2026/2027) – Hochschule Zittau/Görlitz (HSZG) \
 #strong[Raum:] A304 (Netz- und IT-Sicherheitslabor) \
@@ -43,12 +43,12 @@ docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:lat
   [
     #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#01]
     #v(4pt)
-    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("/content/beweispaket/ausgangsscreenshot.png", width: 92%))
+    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/ausgangsscreenshot.png", width: 92%))
   ],
   [
     #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#02]
     #v(4pt)
-    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("/content/beweispaket/beweisstueck_02.png", width: 92%))
+    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/beweisstueck_02.png", width: 92%))
   ],
 )
 

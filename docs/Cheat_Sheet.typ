@@ -1,4 +1,4 @@
-#import "/docs/template.typ": osint_doc, answer_line, callout
+#import "template.typ": osint_doc, answer_line, callout
 #show: osint_doc.with(title: "Cheat Sheet")
 
 = OSINT-Praktikum – Cheat Sheet & Gestaffelte Hinweise
