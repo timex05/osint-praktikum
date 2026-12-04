@@ -79,7 +79,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 ### Aufgabe 1 – Username-OSINT & Spurenvergleich
 - **Stufe 1 (Denkanstoß):** Im Screenshot selbst steht noch keine Website. Viele Menschen verwenden denselben Benutzernamen auf mehreren Plattformen.
 - **Stufe 2 (Methode):** Führen Sie im Tool-Container `sherlock hszg-troll97 --timeout 5` aus (oder nutzen Sie `https://whatsmyname.app`) und prüfen Sie echte Treffer manuell im Browser (ignorieren Sie offensichtliche False Positives wie leere Foren/Cookie-Banner).
-- **Stufe 3 (Konkret):** Auf **Hacker News** (`https://news.ycombinator.com/user?id=hszg-troll97`) existiert ein echtes Profil, dessen `about`-Feld auf `https://p-dev97.vercel.app` verweist. `@m_keller_dev` aus dem Screenshot ist eine falsche Spur.
+- **Stufe 3 (Konkret):** Auf **Hacker News** (`https://news.ycombinator.com/user?id=hszg-troll97`) existiert ein echtes Profil, dessen `about`-Feld auf `https://p-dev97.vercel.app` verweist.
 
 ### Aufgabe 2 – Google-Dorking & Website-Recherche
 - **Stufe 1 (Denkanstoß):** Schränken Sie Google zuerst mit `site:` auf die gefundene Entwickler-Domain ein.

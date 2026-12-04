@@ -215,7 +215,7 @@ SCREENSHOT_HTML = """<!doctype html>
     font-size: 13px;
   }
   .bio-strip h3 { font-size: 13px; color: #334155; margin-bottom: 8px; }
-  .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bio-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .bio-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; }
   .bio-card .handle { font-weight: 700; color: #0f172a; }
   .bio-card p { color: #475569; margin-top: 4px; font-size: 12.5px; line-height: 1.4; }
@@ -251,33 +251,21 @@ SCREENSHOT_HTML = """<!doctype html>
       </div>
     </div>
 
-    <div class="comment normal">
-      <div class="avatar av-false">MK</div>
-      <div class="c-body">
-        <div><span class="c-user">@m_keller_dev</span>Also bei mir in Haus G lief eduroam heute nachmittag wieder komplett stabil. Docker-Pulls gingen mit voller Geschwindigkeit durch.</div>
-        <div class="c-time">28.11.2026, 21:02 &middot; 5 Likes</div>
-      </div>
-    </div>
-
     <div class="comment flagged">
       <div class="avatar av-anon">HT</div>
       <div class="c-body">
-        <div><span class="c-user">@hszg-troll97</span>@m_keller_dev Glück gehabt, Hauptsache die Verantwortlichen kassieren fürs Nichtstun. Kein Wunder, dass hier nie irgendwas richtig funktioniert.</div>
+        <div><span class="c-user">@hszg-troll97</span>Hauptsache die Verantwortlichen kassieren fürs Nichtstun. Kein Wunder, dass hier nie irgendwas richtig funktioniert.</div>
         <div class="c-time">28.11.2026, 21:06 &middot; <em>(Kommentar wurde 15 Min. später gelöscht)</em></div>
       </div>
     </div>
   </div>
 
   <div class="bio-strip">
-    <h3>Zusätzlich gesicherte Profil-Ausschnitte (öffentlich sichtbar zum Zeitpunkt der Meldung)</h3>
+    <h3>Zusätzlich gesicherter Profil-Ausschnitt (öffentlich sichtbar zum Zeitpunkt der Meldung)</h3>
     <div class="bio-grid">
       <div class="bio-card">
         <div class="handle">@hszg-troll97</div>
         <p>Bio: „Sag nur was alle denken.“<br>Beiträge: 0 &middot; Follower: 4 &middot; Folgt: 12</p>
-      </div>
-      <div class="bio-card">
-        <div class="handle">@m_keller_dev (Max Keller)</div>
-        <p>Bio: „Informatik-Student &middot; Linux, Docker &amp; Kaffee ☕“<br>Beiträge: 14 &middot; Follower: 83 &middot; Folgt: 91</p>
       </div>
     </div>
   </div>

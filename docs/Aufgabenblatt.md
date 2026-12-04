@@ -39,7 +39,7 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig. Die Kommentare selbst enthalten noch keinen direkten Link.
 1. Suchen Sie den Benutzernamen **`hszg-troll97`** plattformübergreifend mithilfe von **Sherlock** (im Docker-Tool-Container) oder **WhatsMyName** (`https://whatsmyname.app`).
 2. Prüfen Sie die gemeldeten Treffer kritisch auf **False Positives** (z. B. Cookie-Banner oder Fehlerseiten mit HTTP 200) und identifizieren Sie das echte Profil von `hszg-troll97`.
-3. Welche konkrete Website-URL und welcher mögliche Haupt-Alias lassen sich über dieses Profil finden? Prüfen Sie außerdem kritisch, ob `@m_keller_dev` aus dem Screenshot damit in Verbindung steht.
+3. Welche konkrete Website-URL und welcher mögliche Haupt-Alias lassen sich über dieses Profil finden? Bewerten Sie die bisherige Beweislage.
 
 ### Aufgabe 2 – Google-Dorking & Website-Recherche (ca. 7–8 Min.)
 Untersuchen Sie die gefundene persönliche Entwicklerwebsite gezielt mithilfe von **Google-Dorks** (z. B. `site:`, `filetype:`, `intitle:`, `inurl:`, `"exakte Wortgruppe"`, `-Ausschluss`).
@@ -89,7 +89,6 @@ Recherchieren Sie den im historischen Webarchiv gefundenen **Tischtennisverein**
 | **Projekte & Interessen** | | | |
 | **Vereinszugehörigkeit** | | | |
 | **Verifizierte Aufnahmeorte** | | | |
-| **Falsche Spur(en)** | | | |
 | **Widersprüche (z. B. EXIF)** | | | |
 
 ### Abschließende Bewertung & Reflexion
