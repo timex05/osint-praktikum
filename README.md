@@ -21,11 +21,12 @@ Praktikum für die Lehrveranstaltung **IT-Sicherheit und Datenschutz** (Bachelor
 
 ---
 
-## Dokumente für Studierende & Lehrende
+## Dokumente für Studierende & Lehrende (Typst)
 
-- [`docs/Aufgabenblatt.md`](docs/Aufgabenblatt.md) / [`docs/Aufgabenblatt.pdf`](docs/Aufgabenblatt.pdf) – Ermittlungsauftrag, Ausgangsscreenshot, 6 Aufgaben & Steckbrief-Vorlage
-- [`docs/Cheat_Sheet.md`](docs/Cheat_Sheet.md) / [`docs/Cheat_Sheet.pdf`](docs/Cheat_Sheet.pdf) – Befehlsreferenz & 3 gestaffelte Hinweise pro Aufgabe
-- `organizer-private/Musterloesung.md` / `.pdf` & `organizer-private/character.json` – **Nur lokal (per `.gitignore` nicht im öffentlichen Repo!)**
+- [`docs/Aufgabenblatt.typ`](docs/Aufgabenblatt.typ) / [`docs/Aufgabenblatt.pdf`](docs/Aufgabenblatt.pdf) – Ermittlungsauftrag, Ausgangsscreenshot, 6 Aufgaben & Steckbrief-Vorlage
+- [`docs/Cheat_Sheet.typ`](docs/Cheat_Sheet.typ) / [`docs/Cheat_Sheet.pdf`](docs/Cheat_Sheet.pdf) – Befehlsreferenz & 3 gestaffelte Hinweise pro Aufgabe
+- `docs/Musterloesung.typ` / `.pdf` & `organizer-private/character.json` – **Nur lokal (per `.gitignore` nicht im öffentlichen Repo!)**
+- [`scripts/build-docs.sh`](scripts/build-docs.sh) – Kompiliert alle `.typ`-Dateien direkt mit `typst compile` zu PDFs
 - [`scripts/loesungsskript.sh`](scripts/loesungsskript.sh) – Reproduzierbares Lösungsskript für Lehrende
 
 ---
