@@ -31,8 +31,8 @@ hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
 
 
 def inline_md(text: str, base_dir: Path) -> str:
-    # Escape HTML first
-    t = html.escape(text)
+    # Escape HTML first (preserve &nbsp; for empty fillable table cells)
+    t = html.escape(text).replace("&amp;nbsp;", "&nbsp;")
     # Images ![alt](path)
     def img_repl(m):
         alt, src = m.group(1), m.group(2)
