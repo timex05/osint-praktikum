@@ -19,9 +19,9 @@ Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigen
 
 
 ### Werkzeug-Setup (Raum A304)
-Für die Metadatenanalyse steht ein schlanker Docker-Container bereit (keine lokale Softwareinstallation nötig):
+Für die Analyse steht ein schlanker Docker-Container bereit (keine lokale Softwareinstallation nötig). Er bindet automatisch Ihr **aktuelles Verzeichnis** direkt in den Startordner `/work` ein:
 ```bash
-docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
+docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
 ```
 
 ---

@@ -7,9 +7,8 @@
 ## 1. Docker-Tool-Container starten (Raum A304)
 
 ```bash
-# Container mit lokalem Arbeitsordner starten
-mkdir -p workspace
-docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
+# Container starten – das aktuelle Verzeichnis ($PWD) ist direkt unter /work verfügbar
+docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
 ```
 
 ### Dateien herunterladen (`curl` / `wget`)

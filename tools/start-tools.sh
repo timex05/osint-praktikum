@@ -3,7 +3,7 @@ set -euo pipefail
 
 IMAGE_NAME="osint-lab-tools:latest"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WORK_DIR="${1:-$PWD/workspace}"
+WORK_DIR="${1:-$PWD}"
 
 mkdir -p "$WORK_DIR"
 

@@ -62,14 +62,12 @@ Das Skript deployt zuerst `sites/developer-website-v1` (Stand 2024), wartet auf 
 
 ## Nutzung & Labor-Reset in Raum A304
 
-Studierende starten den Tool-Container ohne lokale Softwareinstallation:
+Studierende starten den Tool-Container ohne lokale Softwareinstallation (bindet das aktuelle Verzeichnis direkt nach `/work` ein):
 ```bash
-mkdir -p workspace
-docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
+docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
 ```
 
 **Reset nach dem Workshop:**
 ```bash
-rm -rf workspace
 docker rmi ghcr.io/timex05/osint-lab-tools:latest 2>/dev/null || true
 ```
