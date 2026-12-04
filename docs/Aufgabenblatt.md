@@ -35,27 +35,22 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 ## 3. Aufgaben
 
 ### Aufgabe 1 – Username-OSINT & Spurenvergleich (ca. 6–8 Min.)
-1. Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig. Lesen Sie zwischen den Zeilen – was fällt Ihnen auf?
+1. Analysieren Sie den Ausgangsscreenshot (`Beweisstück #01`) sorgfältig. 
+
+2. Prüfen Sie den Accountnamen, prüfen Sie die gemeldeten Treffer kritisch auf **False Positives** (z. B. Cookie-Banner oder Fehlerseiten mit HTTP 200) und identifizieren Sie das echte Profil von `hszg-troll97`.
+
+   Echte Accounts/Plattformen:
+   `__________________________________________________________________________`
+
+   False Positives:
+   `__________________________________________________________________________`
+
+
+3. Steht der Account mit einem anderen Account in Verbindung?
 
    `__________________________________________________________________________`
 
-2. Prüfen Sie den Accountnamen: Gibt es den Namen auf anderen Plattformen?
-
-   Andere Plattformen: `______________________________________________________`
-
-3. Prüfen Sie die gemeldeten Treffer kritisch auf **False Positives** (z. B. Cookie-Banner oder Fehlerseiten mit HTTP 200) und identifizieren Sie das echte Profil von `hszg-troll97`.
-
-   | Positiv | False Positiv |
-   |---|---|
-   | &nbsp; | &nbsp; |
-   | &nbsp; | &nbsp; |
-   | &nbsp; | &nbsp; |
-
-4. Steht der Account mit einem anderen Account in Verbindung?
-
-   `__________________________________________________________________________`
-
-5. Wie lassen sich die Accounts korrelieren?
+4. Wie lassen sich die Accounts korrelieren?
 
    `__________________________________________________________________________`
 
@@ -133,9 +128,6 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
    | &nbsp; | &nbsp; | &nbsp; |
    | &nbsp; | &nbsp; | &nbsp; |
 
-3. Sind die historischen Angaben zeitlich konsistent (z. B. Altersangabe im Vergleich zum Datum)?
-
-   `__________________________________________________________________________`
 
 ### Aufgabe 6 – Abschließende Beweisquelle (ca. 4–5 Min.)
 1. Recherchieren Sie die im vorherigen Schritt entdeckte Organisation bzw. Vereinszugehörigkeit. Welche Website oder Berichte lassen sich finden?
@@ -145,8 +137,6 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 2. Welche bisher gesammelten Erkenntnisse (Name, Ort, Hobby, Zeitraum) werden durch diese unabhängige Quelle bestätigt?
 
    `__________________________________________________________________________`
-
-*(Optional für Schnelle: Auf einem der Bilder und im HTML-Quelltext der Entwicklerwebsite versteckt sich ein dezenter Hinweis auf einen kleinen Dienst mit den Initialen der Hauptperson.)*
 
 ---
 
