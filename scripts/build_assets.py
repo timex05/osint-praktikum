@@ -64,7 +64,7 @@ PDF_DOCS = {
 </ul>
 <h2>2. Deployment via Docker Compose</h2>
 <pre>
-git clone https://github.com/timex05/homelab-pulse.git
+git clone https://github.com/p-dev97/homelab-pulse.git
 cd homelab-pulse
 docker compose up -d --build
 </pre>

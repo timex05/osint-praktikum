@@ -5,7 +5,7 @@ set -euo pipefail
 GALLERY_URL="${GALLERY_URL:-https://gallery.timexspace.de}"
 DEV_URL="${DEV_URL:-https://p-dev97.vercel.app}"
 CLUB_URL="${CLUB_URL:-https://ttc-neisse-spin.vercel.app}"
-REPO_RAW_URL="${REPO_RAW_URL:-https://raw.githubusercontent.com/timex05/homelab-pulse/main/docs}"
+REPO_RAW_URL="${REPO_RAW_URL:-https://raw.githubusercontent.com/p-dev97/homelab-pulse/main/docs}"
 PHP_HOST="${PHP_HOST:-134.255.233.49}"
 PHP_PORT="${PHP_PORT:-8000}"
 

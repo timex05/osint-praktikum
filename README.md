@@ -14,7 +14,7 @@ Praktikum für die Lehrveranstaltung **IT-Sicherheit und Datenschutz** (Bachelor
 |---|---|---|
 | **Persönliche Entwicklerwebsite** (`sites/developer-website` & `-v1`) | **Vercel** (`p-dev97.vercel.app`) | Aufgabe 2 (Google-Dorks) & Aufgabe 5 (Wayback Machine: v1 archiviert → v2 live) |
 | **Fiktiver Tischtennisverein** (`sites/club-website`) | **Vercel** (`ttc-neisse-spin.vercel.app`) | Aufgabe 6 (unabhängige Bestätigungsquelle) |
-| **Öffentliches GitHub-Repo** (`repo-template/homelab-pulse`) | **GitHub** (`github.com/timex05/homelab-pulse`) | Aufgabe 2 & 3 (4 echte PDFs mit unterschiedlichen Metadaten) |
+| **Öffentliches GitHub-Repo** (`repo-template/homelab-pulse`) | **GitHub** (`github.com/p-dev97/homelab-pulse`) | Aufgabe 2 & 3 (4 echte PDFs mit unterschiedlichen Metadaten) |
 | **Bildergalerie** (`sites/gallery`) | **Eigener Server (`netboy`)** via Docker + Pangolin (`gallery.timexspace.de`) | Aufgabe 3 & 4 (unveränderte Original-JPEGs ohne EXIF-Stripping) |
 | **PHP-Easter-Egg** (`sites/php-easter-egg`) | **Eigener Server (`netboy`)** via Docker plain auf Port `8000` | Optionales Easter Egg (Initialen Peter Hans Paul = PHP) |
 | **OSINT-Tool-Container** (`tools/`) | **GHCR** (`ghcr.io/timex05/osint-lab-tools:latest`) | `exiftool`, `pdfinfo`, `jq`, `curl`, `wget`, `python3` für Raum A304 |

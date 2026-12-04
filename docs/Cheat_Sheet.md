@@ -18,7 +18,7 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 curl -LO https://gallery.timexspace.de/images/01_viadukt_abend.jpg
 
 # Mehrere Dateien oder GitHub-PDFs herunterladen
-wget https://raw.githubusercontent.com/timex05/homelab-pulse/main/docs/project-report.pdf
+wget https://raw.githubusercontent.com/p-dev97/homelab-pulse/main/docs/project-report.pdf
 ```
 
 ---
@@ -84,7 +84,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 ### Aufgabe 2 – Google-Dorking & Website-Recherche
 - **Stufe 1 (Denkanstoß):** Schränken Sie Google zuerst mit `site:` auf die gefundene Entwickler-Domain ein.
 - **Stufe 2 (Methode):** Kombinieren Sie `site:p-dev97.vercel.app` mit `filetype:pdf`, `inurl:projects` und `inurl:blog`. Prüfen Sie im Blog per Rechtsklick → *Bildadresse kopieren* (oder DevTools → *Netzwerk/Elemente*), von welchem Host die eingebetteten Bilder geladen werden.
-- **Stufe 3 (Konkret):** Auf `/projects.html` liegt das GitHub-Repo (`github.com/timex05/homelab-pulse`). Die eingebetteten Fotos auf `/blog.html` stammen von `https://gallery.timexspace.de/images/...` – unter der Root-URL `https://gallery.timexspace.de` finden Sie die komplette Galerie mit allen 5 Originalbildern zum Download.
+- **Stufe 3 (Konkret):** Auf `/projects.html` liegt das GitHub-Repo (`github.com/p-dev97/homelab-pulse`). Die eingebetteten Fotos auf `/blog.html` stammen von `https://gallery.timexspace.de/images/...` – unter der Root-URL `https://gallery.timexspace.de` finden Sie die komplette Galerie mit allen 5 Originalbildern zum Download.
 
 ### Aufgabe 3 – PDF- und Bildmetadaten
 - **Stufe 1 (Denkanstoß):** Nicht alle PDFs im Repository wurden mit derselben Software erstellt – prüfen Sie jedes einzelne Dokument.

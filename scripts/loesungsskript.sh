@@ -4,7 +4,7 @@
 set -euo pipefail
 
 GALLERY_URL="${GALLERY_URL:-https://gallery.timexspace.de}"
-REPO_RAW_URL="${REPO_RAW_URL:-https://raw.githubusercontent.com/timex05/homelab-pulse/main/docs}"
+REPO_RAW_URL="${REPO_RAW_URL:-https://raw.githubusercontent.com/p-dev97/homelab-pulse/main/docs}"
 TOOL_IMAGE="${TOOL_IMAGE:-ghcr.io/timex05/osint-lab-tools:latest}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
