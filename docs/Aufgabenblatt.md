@@ -59,8 +59,14 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
 
    `__________________________________________________________________________`
 
+
+
 ### Aufgabe 2 – Google-Dorking & Website-Recherche (ca. 7–8 Min.)
-1. Untersuchen Sie die gefundene persönliche Website gezielt mit Suchoperatoren (Google-Dorks). Welche Unterseiten, Projekte und Dokumente lassen sich finden?
+1. Untersuchen Sie die Accounts, die Sie gefunden haben: Wie lautet die URL der persönlichen Website der Zielperson?
+
+   `__________________________________________________________________________`
+
+2. Untersuchen Sie die gefundene persönliche Website gezielt. Welche Unterseiten, Projekte und Dokumente lassen sich finden?
 
    | Verwendeter Google-Dork | Gefundene URL / Treffer |
    |---|---|
@@ -68,11 +74,11 @@ docker run --rm -it -v "$PWD/workspace:/work" -w /work ghcr.io/timex05/osint-lab
    | &nbsp; | &nbsp; |
    | &nbsp; | &nbsp; |
 
-2. Auf welche externen Plattformen bzw. Repositories verweist die Website?
+3. Auf welche externen Plattformen bzw. Repositories verweist die Website?
 
    `__________________________________________________________________________`
 
-3. Prüfen Sie die auf der Website eingebetteten Medien/Bilder genauer: Von welcher Domain werden sie geladen – und was entdecken Sie dort?
+4. Prüfen Sie die auf der Website eingebetteten Medien/Bilder genauer: Von welcher Domain werden sie geladen – und was entdecken Sie dort?
 
    Medien-Domain / Fund: `____________________________________________________`
 
