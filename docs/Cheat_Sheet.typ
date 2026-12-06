@@ -67,6 +67,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 
 
 === Google-Dorks (Suchoperatoren)
+#emph[Hinweis:] Die folgenden Operatoren funktionieren sowohl bei #strong[Google] als auch bei #strong[DuckDuckGo] und #strong[Bing] (falls eine Suchmaschine neue Seiten noch nicht vollständig indexiert hat, testen Sie alternativ eine der anderen Suchmaschinen oder navigieren Sie direkt über die Website). \
 #table(
   columns: (1fr, 1fr, 1fr),
   table.header([#strong[Operator]], [#strong[Wirkung]], [#strong[Beispiel]]),
