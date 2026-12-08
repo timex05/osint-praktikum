@@ -40,7 +40,7 @@ curl -fsSL "$REPO_RAW_URL/project-report.pdf" -o "$TMP/project-report.pdf" || tr
 check "PDF project-report.pdf enthält Autor 'Peter Hans Paul'" bash -c "pdfinfo '$TMP/project-report.pdf' 2>/dev/null | grep -q 'Peter Hans Paul'"
 
 if curl -fsSL "$GALLERY_URL/images/01_viadukt_abend.jpg" -o "$TMP/01.jpg" 2>/dev/null; then
-  check "Galerie 01_viadukt_abend.jpg behält GPS-EXIF (51.1619)" bash -c "docker run --rm -v '$TMP:/w' osint-lab-tools:latest exiftool -n -GPSLatitude /w/01.jpg | grep -q '51.1619'"
+  check "Galerie 01_viadukt_abend.jpg behält GPS-EXIF (51.1421)" bash -c "docker run --rm -v '$TMP:/w' ghcr.io/timex05/osint-lab-tools:latest exiftool -n -GPSLatitude /w/01.jpg | grep -q '51.1421'"
 else
   echo "[FAIL] Konnte 01_viadukt_abend.jpg nicht von $GALLERY_URL laden"
   FAIL=$((FAIL + 1))

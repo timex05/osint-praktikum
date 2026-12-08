@@ -32,8 +32,8 @@ docker run --rm \
       -Make="Google" -Model="Pixel 8" \
       -DateTimeOriginal="2025:09:14 18:42:11" \
       -CreateDate="2025:09:14 18:42:11" \
-      -GPSLatitude="51.1619" -GPSLatitudeRef="N" \
-      -GPSLongitude="15.0022" -GPSLongitudeRef="E" \
+      -GPSLatitude="51.1421" -GPSLatitudeRef="N" \
+      -GPSLongitude="14.9927" -GPSLongitudeRef="E" \
       -GPSAltitude="192" -GPSAltitudeRef="Above Sea Level" \
       -ImageDescription="Abendstimmung am Viadukt" \
       "$G/01_viadukt_abend.jpg"

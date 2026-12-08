@@ -81,7 +81,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 
 
 === Geolokalisierung & Webarchive
-- #strong[Koordinaten prüfen:] #raw("https://www.openstreetmap.org/?mlat=51.1619&mlon=15.0022#map=16/51.1619/15.0022")
+- #strong[Koordinaten prüfen:] #raw("https://www.openstreetmap.org/?mlat=51.1421&mlon=14.9927#map=16/51.1421/14.9927")
 - #strong[Karten & Straßenansicht:] Google Maps, OpenStreetMap, Mapillary (#raw("https://www.mapillary.com/app/"))
 - #strong[Historische Webseiten:] Wayback Machine (#raw("https://web.archive.org")) – URL oben eingeben und älteren Zeitstempel im Kalender wählen.
 
