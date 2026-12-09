@@ -4,16 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Über mich – p-dev97</title>
+  <meta name="description" content="Über p-dev97: Linux-Homelab, Docker-Compose-Setups, Self-Hosting-Philosophie, Hardware-Überblick, Backups und Open-Source-Werkzeuge.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://p-dev97.vercel.app/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Über mich – p-dev97">
+  <meta property="og:description" content="Linux-Homelab, Docker-Compose-Setups, Self-Hosting-Philosophie und Open-Source-Projekte von p-dev97.">
+  <meta property="og:url" content="https://p-dev97.vercel.app/about.html">
   <style>
     :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
     .wrap { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
-    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:32px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:32px; flex-wrap:wrap; gap:12px; }
     .brand { font-family:ui-monospace,monospace; font-weight:700; color:var(--accent); font-size:1.15rem; text-decoration:none; }
     nav a { color:var(--muted); text-decoration:none; margin-left:18px; }
     nav a:hover, nav a.active { color:var(--text); }
     .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin:16px 0; }
+    h2 { font-size:1.25rem; margin-top:0; color:#f8fafc; }
+    .muted { color:var(--muted); font-size:0.92rem; }
     a { color:var(--accent); }
+    footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; }
   </style>
 </head>
 <body>
@@ -27,20 +37,36 @@
       <a href="/blog.html">Blog</a>
     </nav>
   </header>
-  <h1>Über mich</h1>
-  <div class="card">
-    <p>Unter dem Alias <strong>p-dev97</strong> veröffentliche ich kleine Open-Source-Werkzeuge, Konfigurationsbeispiele und Notizen rund um Linux, Docker und Self-Hosting.</p>
-    <p>Mein Fokus liegt auf ressourcensparenden Diensten, die zuverlässig auf günstiger Hardware (Mini-PCs, Raspberry Pi) laufen – ohne unnötige Cloud-Abhängigkeiten.</p>
-  </div>
-  <div class="card">
-    <h2>Tech-Stack im Homelab</h2>
-    <ul>
-      <li><strong>OS:</strong> Debian 12 / Ubuntu Server LTS</li>
-      <li><strong>Container:</strong> Docker Engine &amp; Docker Compose</li>
-      <li><strong>Sprachen:</strong> Python, Bash, gelegentlich PHP &amp; Go</li>
-      <li><strong>Web &amp; Proxy:</strong> Nginx, Traefik, statische Seiten</li>
-    </ul>
-  </div>
+  <main>
+    <h1>Über mich</h1>
+    <div class="card">
+      <h2>Profil &amp; Self-Hosting-Philosophie</h2>
+      <p>Unter dem Alias <strong>p-dev97</strong> entwickle und dokumentiere ich kleine Open-Source-Werkzeuge, Konfigurationsbeispiele und Praxisnotizen rund um Linux, Docker und Self-Hosting. Diese Website dient mir als digitales Notizbuch für wiederkehrende Server-Aufgaben, Netzwerk-Experimente und eigene Nebenprojekte.</p>
+      <p>Mein Schwerpunkt liegt auf ressourcensparenden, wartungsarmen Diensten, die zuverlässig auf kompakter und stromsparender Hardware laufen – etwa auf gebrauchten Mini-PCs oder einem Raspberry Pi. Statt komplexer Cloud-Stacks bevorzuge ich einfache, transparente Setups mit klar strukturierten Konfigurationsdateien, reproduzierbaren Deployments und minimalem Speicherbedarf.</p>
+      <p>Besonders wichtig ist mir Datensparsamkeit im Netz: Dienste sollten nur das erfassen und speichern, was für den Betrieb tatsächlich notwendig ist. Aus demselben Grund hoste ich ausgewählte Medien, Dokumentationen und Backups lieber auf eigener Infrastruktur, anstatt sie bei externen Plattformen abzulegen.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tech-Stack im Homelab</h2>
+      <p>Die Basis meines Homelabs bilden zwei leise Mini-PCs, ein Raspberry Pi für leichte Hintergrunddienste sowie ein kompakter 8-Port-Gigabit-Switch. Alle Knoten werden über SSH mit Key-Authentifizierung verwaltet und laufen rund um die Uhr bei moderatem Stromverbrauch.</p>
+      <ul>
+        <li><strong>Betriebssysteme:</strong> Debian 12 (Bookworm) &amp; Ubuntu Server LTS mit automatischen Sicherheitsupdates</li>
+        <li><strong>Container &amp; Orchestrierung:</strong> Docker Engine &amp; Docker Compose mit begrenztem JSON-Logging und isolierten Bridge-Netzwerken</li>
+        <li><strong>Programmier- &amp; Skriptsprachen:</strong> Python für kleine Daemons und APIs, Bash für Wartungs- und Backup-Skripte, gelegentlich PHP &amp; Go</li>
+        <li><strong>Webserver &amp; Reverse Proxy:</strong> Nginx für statische Inhalte und Medienauslieferung, Traefik für TLS-Terminierung und Routing</li>
+        <li><strong>Monitoring &amp; Sicherung:</strong> Eigener Health-Daemon (<a href="/projects.html">Homelab Pulse</a>) für Systemmetriken sowie nächtliche, verschlüsselte Restic-Snapshots auf ein lokales NAS</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Arbeitsweise &amp; Open Source</h2>
+      <p>Wenn ich ein wiederkehrendes Problem im Homelab löse – zum Beispiel das Überwachen von Plattenplatz, das Begrenzen von Container-Logs oder das unveränderte Ausliefern von Fotos – fasse ich die Lösung meist als kleines Repository oder kurzen Beitrag im <a href="/blog.html">Blog</a> zusammen. So bleibt das Wissen auch Monate später nachvollziehbar.</p>
+      <p>Ausgewählte Projekte, Dockerfiles und technische Dokumentationen stehen öffentlich auf <a href="https://github.com/p-dev97/homelab-pulse">GitHub</a> zur Verfügung. Eine kompakte Übersicht meiner Standard-Schritte für neu aufgesetzte Linux-Server (SSH-Hardening, Firewall-Regeln und Logging) gibt es außerdem in der <a href="/downloads/homelab-checklist.pdf">Homelab-Checkliste (PDF)</a>.</p>
+    </div>
+  </main>
+  <footer>
+    &copy; 2026 p-dev97 &middot; Privates Hobbyprojekt &middot; <a href="/">Startseite</a> &middot; <a href="/projects.html">Projekte</a> &middot; <a href="/blog.html">Blog</a>
+  </footer>
 </div>
 </body>
 </html>

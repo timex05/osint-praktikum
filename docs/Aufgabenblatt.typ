@@ -1,10 +1,10 @@
 #import "template.typ": osint_doc, answer_line, callout
 #show: osint_doc.with(title: "Aufgabenblatt")
 
-= OSINT-Praktikum
+= OSINT-Praktikum - Digitaler Fußabdruck
 
 #strong[Lehrveranstaltung:] IT-Sicherheit und Datenschutz (Bachelor, WS 2026/2027) – Hochschule Zittau/Görlitz (HSZG) \
-#strong[Raum:] A304 (Netz- und IT-Sicherheitslabor) \
+#strong[Raum:] A304 \
 #strong[Bearbeitungszeit:] ca. 50–55 Minuten \
 
 #v(4pt)
@@ -15,13 +15,11 @@
 
 Unter einem offiziellen Beitrag der Hochschule Zittau/Görlitz wurden beleidigende Kommentare durch den anonymen Account #strong[#raw("@hszg-troll97")] veröffentlicht. Die Kommentare und der Account wurden kurz danach wieder gelöscht; der Hochschule liegen lediglich die untenstehenden, gesicherten Screenshots vor. \
 
-#strong[Ihre Aufgabe:] Prüfen Sie anhand ausschließlich öffentlich zugänglicher Quellen, ob sich eine mutmaßliche Verbindung zu einer dahinterstehenden Person plausibel belegen lässt. Dokumentieren Sie Ihre Ergebnisse sachlich in einer Ermittlungsakte (Steckbrief). \
+#strong[Ihre Aufgabe:] Prüfen Sie anhand ausschließlich öffentlich zugänglicher Quellen, ob sich eine mutmaßliche Verbindung zu einer dahinterstehenden Person plausibel belegen lässt. \
 
 === Regeln & Recherchegrenzen
 - #strong[Nur passive OSINT-Recherche:] Keine Kontaktaufnahme, keine Login-Versuche, keine Accounts anlegen.
-- #strong[Keine echten unbeteiligten Personen untersuchen:] Alle Zielpersonen und Trainingsquellen in diesem Praktikum sind vollständig fiktiv.
-- #strong[Beweisqualität sauber trennen:] Kennzeichnen Sie jede Erkenntnis als #strong[Bestätigt], #strong[Plausibel], #strong[Vermutung], #strong[Widersprüchlich] oder #strong[Nicht belegbar].
-
+- #strong[Keine echten unbeteiligten Personen untersuchen:] Alle Zielpersonen, Daten, Screenshots und deren Inhalt in diesem Praktikum sind vollständig fiktiv.
 
 === Werkzeug-Setup (Raum A304)
 Für die Analyse steht ein schlanker Docker-Container bereit (keine lokale Softwareinstallation nötig). Er bindet automatisch Ihr #strong[aktuelles Verzeichnis] direkt in den Startordner #raw("/work") ein: \
@@ -36,21 +34,23 @@ docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:lat
 
 == 2. Ausgangsmaterial (Beweisstücke \#01 & \#02)
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 12pt,
-  align: top + center,
-  [
-    #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#01]
-    #v(4pt)
-    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/ausgangsscreenshot.png", width: 92%))
-  ],
-  [
-    #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#02]
-    #v(4pt)
-    #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/beweisstueck_02.png", width: 92%))
-  ],
-)
+#block(breakable: false)[
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 12pt,
+    align: top + center,
+    [
+      #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#01]
+      #v(4pt)
+      #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/ausgangsscreenshot.png", height: 8.2cm))
+    ],
+    [
+      #text(size: 8.5pt, weight: "bold", fill: rgb("#475569"))[Beweisstück \#02]
+      #v(4pt)
+      #block(stroke: 0.6pt + rgb("#cbd5e1"), radius: 6pt, clip: true, image("images/beweisstueck_02.png", width: 95%))
+    ],
+  )
+]
 
 #v(4pt)
 #line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
@@ -59,24 +59,23 @@ docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:lat
 == 3. Aufgaben
 
 === Aufgabe 1 – Username-OSINT & Spurenvergleich (ca. 6–8 Min.)
-#strong[1.] Analysieren Sie den Ausgangsscreenshot (#raw("Beweisstück #01")) sorgfältig.
+#strong[1.] Analysieren Sie die Ausgangsscreenshots (#raw("Beweisstück #01") und #raw("Beweisstück #02")) sorgfältig.
 
-#strong[2.] Prüfen Sie den Accountnamen, prüfen Sie die gemeldeten Treffer kritisch auf #strong[False Positives] (z. B. Cookie-Banner oder Fehlerseiten mit HTTP 200) und identifizieren Sie das echte Profil von #raw("hszg-troll97").
+#strong[2.] Steht der Account mit einem anderen Account in Verbindung?
 
-Echte Accounts/Plattformen: \
-#answer_line()
+#table(
+  columns: (1.8fr, 1fr, 1fr),
+  table.header([#strong[Gefundene Platform]], [#strong[False Positiv ?]], [#strong[Echter Account ?]]),
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+)
 
-False Positives: \
-#answer_line()
-
-
-#strong[3.] Steht der Account mit einem anderen Account in Verbindung?
-
-#answer_line()
-
-#strong[4.] Wie lassen sich die Accounts korrelieren?
-
-#answer_line()
+Einer der Accounts postet relevante Informationen, suchen sie diese und fahren sie mit Aufgabe 2 fort.
 
 
 
@@ -89,48 +88,52 @@ False Positives: \
 
 #table(
   columns: (1fr, 1fr),
-  table.header([#strong[Verwendeter Google-Dork]], [#strong[Gefundene URL / Treffer]]),
+  table.header([#strong[Verwendeter Google-Dork]], [#strong[Treffer]]),
   [#v(10pt)], [#v(10pt)],
   [#v(10pt)], [#v(10pt)],
   [#v(10pt)], [#v(10pt)],
 )
 
 
-#strong[3.] Auf welche externen Plattformen bzw. Repositories verweist die Website?
+#strong[3.] Auf welche externen Plattformen verweist die Website?
 
 #answer_line()
 
-#strong[4.] Prüfen Sie die auf der Website eingebetteten Medien/Bilder genauer: Von welcher Domain werden sie geladen – und was entdecken Sie dort?
+#strong[4.] Welches Repository wird verlinkt?
 
-Medien-Domain / Fund: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b"))) \
+#answer_line()
+
+#strong[5.] Prüfen Sie die auf der Website eingebetteten Medien/Bilder genauer: Von welcher Domain werden sie geladen – und was entdecken Sie dort?
+
+Medien-Domain / Fund: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b")))
+
+#pagebreak()
 
 === Aufgabe 3 – PDF- und Bildmetadaten (ca. 8–10 Min.)
 #strong[1.] Laden Sie die gefundenen PDF-Dokumente herunter und analysieren Sie deren Metadaten. Welche Autoren, Erstellungsprogramme und Auffälligkeiten zeigen sich?
 
 #table(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  table.header([#strong[PDF-Datei]], [#strong[Autor]], [#strong[Software / Creator]], [#strong[Auffälligkeit]]),
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  columns: (1.2fr, 1fr, 1.2fr),
+  table.header([#strong[PDF-Datei]], [#strong[Autor]], [#strong[Software / Creator]]),
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
 )
-
 
 #strong[2.] Laden Sie die Originalbilder herunter und lesen Sie die Bildmetadaten aus. Welche Kamera-, Software-, Artist- und GPS-Daten sind vorhanden – und wo fehlen Angaben?
 
 #table(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  table.header([#strong[Bilddatei]], [#strong[Kamera / Software]], [#strong[GPS-Koordinaten]], [#strong[Besonderheit]]),
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  columns: (1.2fr, 1.1fr, 1.1fr),
+  table.header([#strong[Bilddatei]], [#strong[Kamera / Software]], [#strong[GPS-Koordinaten]]),
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
 )
 
-
-#strong[3.] Welche neue, zentrale Erkenntnis ergibt sich aus den Metadaten – und fällt Ihnen ein möglicher Widerspruch auf?
+#strong[3.] Welche neue, zentrale Information über die Person ergibt sich aus den Metadaten?
 
 #answer_line()
 
@@ -138,78 +141,60 @@ Medien-Domain / Fund: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#
 #strong[1.] Bestimmen Sie die öffentlichen Aufnahmeorte der Bilder mithilfe von GPS-Daten, Karten-/Geodiensten und sichtbaren Bildmerkmalen (Architektur, Schilder, Umgebung).
 
 #table(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  table.header([#strong[Bilddatei]], [#strong[Ermittelter Ort]], [#strong[Methode (GPS / Visuell)]], [#strong[Bestätigt?]]),
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  columns: (1.1fr, 1.3fr, 1.2fr),
+  table.header([#strong[Bilddatei]], [#strong[Ermittelter Ort]], [#strong[Methode (GPS / Visuell)]]),
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#v(10pt)], [#v(10pt)], [#v(10pt)],
 )
 
 
-#strong[2.] Vergleichen Sie bei Bildern mit GPS-Daten die Koordinaten mit dem tatsächlich sichtbaren Motiv. Welcher Widerspruch entsteht – und welche OSINT-Lehre ziehen Sie daraus?
+#strong[2.] Vergleichen Sie bei Bildern mit GPS-Daten die Koordinaten mit dem tatsächlich sichtbaren Motiv. Welcher Widerspruch entsteht?
 
 #answer_line()
 
 === Aufgabe 5 – Historische Webseitenanalyse (ca. 5 Min.)
 #strong[1.] Gibt es Hinweise darauf, dass persönliche Angaben auf der Website entfernt wurden? Prüfen Sie historische Stände der Website.
 
-Archiv-Quelle / Zeitstempel: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b"))) \
+Archiv-Quelle / Zeitstempel: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b")))
 
 #strong[2.] Welche entfernten Informationen kommen im Vergleich zur aktuellen Live-Version zum Vorschein?
 
-#table(
-  columns: (1fr, 1fr, 1fr),
-  table.header([#strong[Kategorie (z. B. Name, Alter, Ort, Verein, Kontakt)]], [#strong[Archivierter Stand]], [#strong[Aktuelle Seite]]),
-  [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#v(10pt)], [#v(10pt)], [#v(10pt)],
-)
-
-
+#answer_line()
 
 === Aufgabe 6 – Abschließende Beweisquelle (ca. 4–5 Min.)
 #strong[1.] Recherchieren Sie die im vorherigen Schritt entdeckte Organisation bzw. Vereinszugehörigkeit. Welche Website oder Berichte lassen sich finden?
 
-Quelle / URL: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b"))) \
+URL: #box(width: 1fr, line(length: 100%, stroke: 0.6pt + rgb("#64748b")))
 
-#strong[2.] Welche bisher gesammelten Erkenntnisse (Name, Ort, Hobby, Zeitraum) werden durch diese unabhängige Quelle bestätigt?
+#strong[2.] Easter Egg:
 
 #answer_line()
 
-#v(4pt)
-#line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
-#v(4pt)
+== 4. Ermittlungsakte / Steckbrief
 
-== 4. Ermittlungsakte / Steckbrief (Vorlage zum Ausfüllen)
+1. Vervollständigen Sie die Tabelle mit Informationen aus allen Aufgaben.
 
 #table(
-  columns: (1fr, 1fr, 1fr, 1fr),
+  columns: (1.1fr, 1.3fr, 1.2fr, 1.1fr),
   table.header([#strong[Feld]], [#strong[Erkenntnis]], [#strong[Quelle (URL / Datei)]], [#strong[Status #emph[(Bestätigt / Plausibel / Vermutung / Widersprüchlich / Offen)]]]),
   [#strong[Fallnummer]], [HSZG-OSINT-2026-01], [Aufgabenblatt], [Bestätigt],
   [#strong[Anonymer Account]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Vermuteter Haupt-Alias]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Fiktiver Klarname]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Alter / Geburtsjahr]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#strong[Wohnort (Stadtebene)]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
+  [#strong[Wohnort]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Persönliche Website]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[GitHub-Repository]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Projekte & Interessen]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Vereinszugehörigkeit]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
   [#strong[Verifizierte Aufnahmeorte]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
-  [#strong[Widersprüche (z. B. EXIF)]], [#v(10pt)], [#v(10pt)], [#v(10pt)],
 )
 
 
-=== Abschließende Bewertung & Reflexion
+=== Abschließende Bewertung & Diskussion
 #strong[1.] #strong[Bewertung der Beweislage:] Was lässt sich mit hoher Sicherheit belegen – und wo bleiben Lücken (z. B. tatsächliche Urheberschaft des anonymen Kommentars)?
-
-#answer_line()
-
-#answer_line()
 
 #strong[2.] #strong[Reflexion:] Welche einzelne unachtsame Preisgabe war im Nachhinein der größte „Domino-Stein“? Wie hätte die Person diesen digitalen Fußabdruck vermeiden können?
 
-#answer_line()
-
-#answer_line()

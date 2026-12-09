@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TTC Neiße-Spin Görlitz e.V. – Tischtennis in Görlitz</title>
   <meta name="description" content="Offizielle Vereinsseite des fiktiven TTC Neiße-Spin Görlitz e.V. – Mannschaften, Trainingszeiten und Turnierberichte.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ttc-neisse-spin.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TTC Neiße-Spin Görlitz e.V. – Tischtennis in Görlitz">
+  <meta property="og:description" content="Offizielle Vereinsseite des fiktiven TTC Neiße-Spin Görlitz e.V. – Mannschaften, Trainingszeiten und Turnierberichte.">
+  <meta property="og:url" content="https://ttc-neisse-spin.vercel.app/">
   <style>
     :root { --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#1d4ed8; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .hero { background:linear-gradient(135deg, #1e3a8a, #0f172a); color:white; padding:42px 20px; }
+    .hero { background:linear-gradient(135deg, #1e3a8a, #0f172a); color:white; padding:38px 20px 34px; }
+    .nav { background:#0f172a; border-top:1px solid rgba(255,255,255,0.1); }
+    .nav .wrap { display:flex; gap:20px; flex-wrap:wrap; padding:11px 20px; }
+    .nav a { color:#cbd5e1; text-decoration:none; font-size:0.93rem; font-weight:500; padding:3px 0; border-bottom:2px solid transparent; }
+    .nav a:hover, .nav a.active { color:#ffffff; border-bottom-color:#60a5fa; }
+    a { color:var(--accent); }
     .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
     .hero h1 { margin:0 0 8px; font-size:2rem; }
     .hero p { margin:0; color:#cbd5e1; }
@@ -33,6 +44,13 @@
     <p>Tischtennis-Breitensport &amp; Kreisliga in Görlitz &middot; Training jeden Dienstag &amp; Donnerstag ab 19:00 Uhr</p>
   </div>
 </div>
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a href="/" class="active">Startseite</a>
+    <a href="/mannschaft-1.html">1. Mannschaft</a>
+    <a href="/mannschaft-2.html">2. Mannschaft</a>
+  </div>
+</nav>
 
 <main class="wrap">
   <section id="verein">
@@ -69,11 +87,23 @@
     <div class="card">
       <table>
         <thead>
-          <tr><th>Mannschaft</th><th>Liga</th><th>Stammspieler (Auswahl)</th></tr>
+          <tr><th>Mannschaft</th><th>Liga</th><th>Mannschaftsleiter</th><th>Stammspieler (Auswahl)</th><th>Details</th></tr>
         </thead>
         <tbody>
-          <tr><td>1. Mannschaft</td><td>Bezirksklasse</td><td>Martin Richter (K), Tobias Neumann, Katrin Weber, Stefan Scholz</td></tr>
-          <tr><td>2. Mannschaft</td><td>Kreisliga</td><td>Lukas Brenner (K), Peter Hans Paul, Jonas Lindner, Hannah Krüger</td></tr>
+          <tr>
+            <td><a href="/mannschaft-1.html"><strong>1. Mannschaft</strong></a></td>
+            <td>Bezirksklasse</td>
+            <td>Martin Richter</td>
+            <td>Martin Richter (ML/K), Tobias Neumann, Katrin Weber, Stefan Scholz</td>
+            <td><a href="/mannschaft-1.html">Teamseite &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><a href="/mannschaft-2.html"><strong>2. Mannschaft</strong></a></td>
+            <td>Kreisliga</td>
+            <td>Peter Hans Paul</td>
+            <td>Lukas Brenner (K), Peter Hans Paul (ML), Jonas Lindner, Hannah Krüger</td>
+            <td><a href="/mannschaft-2.html">Teamseite &rarr;</a></td>
+          </tr>
         </tbody>
       </table>
     </div>

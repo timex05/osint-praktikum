@@ -21,7 +21,7 @@
       v(-4pt)
       grid(
         columns: (1fr, auto),
-        [Operation Digital Footprint – OSINT-Praktikum],
+        [OSINT-Praktikum],
         [Seite #counter(page).display("1 / 1", both: true)],
       )
     },

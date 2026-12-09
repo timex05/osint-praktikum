@@ -16,17 +16,6 @@
 docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
 ```
 
-
-=== Dateien herunterladen (#raw("curl") / #raw("wget"))
-```bash
-# Einzelne Datei herunterladen (Original unverändert speichern)
-curl -LO https://gallery.timexspace.de/images/01_viadukt_abend.jpg
-
-# Mehrere Dateien oder GitHub-PDFs herunterladen
-wget https://raw.githubusercontent.com/p-dev97/homelab-pulse/main/docs/project-report.pdf
-```
-
-
 #v(4pt)
 #line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
 #v(4pt)
@@ -67,7 +56,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 
 
 === Google-Dorks (Suchoperatoren)
-#emph[Hinweis:] Die folgenden Operatoren funktionieren sowohl bei #strong[Google] als auch bei #strong[DuckDuckGo] und #strong[Bing] (falls eine Suchmaschine neue Seiten noch nicht vollständig indexiert hat, testen Sie alternativ eine der anderen Suchmaschinen oder navigieren Sie direkt über die Website). \
+
 #table(
   columns: (1fr, 1fr, 1fr),
   table.header([#strong[Operator]], [#strong[Wirkung]], [#strong[Beispiel]]),
@@ -94,7 +83,7 @@ for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creat
 #emph[Nutzen Sie die Hinweise schrittweise von Stufe 1 bis Stufe 3, falls Sie hängen bleiben.] \
 
 === Aufgabe 1 – Username-OSINT & Spurenvergleich
-- #strong[Stufe 1 (Denkanstoß):] Im Screenshot selbst steht noch keine Website. Viele Menschen verwenden denselben Benutzernamen auf mehreren Plattformen.
+- #strong[Stufe 1 (Denkanstoß):] Viele Menschen verwenden denselben Benutzernamen auf mehreren Plattformen.
 - #strong[Stufe 2 (Methode):] Führen Sie im Tool-Container #raw("sherlock hszg-troll97 --timeout 5") aus (oder nutzen Sie #raw("https://whatsmyname.app")) und prüfen Sie echte Treffer manuell im Browser (ignorieren Sie offensichtliche False Positives wie leere Foren/Cookie-Banner).
 - #strong[Stufe 3 (Konkret):] Auf #strong[Hacker News] (#raw("https://news.ycombinator.com/user?id=hszg-troll97")) existiert ein echtes Profil, dessen #raw("about")-Feld auf #raw("https://p-dev97.vercel.app") verweist.
 
