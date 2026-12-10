@@ -1,113 +1,70 @@
 #import "template.typ": osint_doc, answer_line, callout
 #show: osint_doc.with(title: "Cheat Sheet")
 
-= OSINT-Praktikum – Cheat Sheet & Gestaffelte Hinweise
+= OSINT-Praktikum – Cheat Sheet
 
-#strong[Kurzreferenz für Werkzeuge, Befehle und schrittweise Hilfestellungen] #emph[(ohne Punkteabzug)] \
-
-#v(4pt)
-#line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
-#v(4pt)
-
-== 1. Docker-Tool-Container starten (Raum A304)
-
-```bash
-# Container starten – das aktuelle Verzeichnis ($PWD) ist direkt unter /work verfügbar
-docker run --rm -it -v "$PWD:/work" -w /work ghcr.io/timex05/osint-lab-tools:latest
-```
-
-#v(4pt)
-#line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
-#v(4pt)
-
-== 2. Befehlsreferenz
+== 1. Werkzeuge & Befehlsreferenz
 
 === Sherlock (Username-OSINT über \~400 Plattformen)
+Sucht einen Benutzernamen automatisiert auf hunderten öffentlichen Websites und sozialen Netzwerken.
 ```bash
-# Nutzernamen plattformübergreifend suchen (im Docker-Tool-Container vorinstalliert)
-sherlock hszg-troll97 --timeout 5
+# Nutzernamen plattformübergreifend suchen (Timeout verhindert Hängenbleiben)
+sherlock <benutzername> --timeout 5
 
-# Alternativ im Browser: https://whatsmyname.app
+# Nur gefundene Treffer anzeigen und Ergebnis in eine Textdatei speichern
+sherlock <benutzername> --timeout 5 --print-found --output treffer.txt
 ```
 
-#emph[Wichtig:] Einzelne Seiten liefern wegen Cookie-Bannern oder HTTP-200-Fehlerseiten False Positives – #strong[jeden Treffer im Browser manuell öffnen und verifizieren!] \
-
-=== ExifTool (Bild- und PDF-Metadaten)
+=== ExifTool (Bild-, PDF- und Dateimetadaten)
+Liest eingebettete Metadaten aus Bildern und anderen Dateiformaten aus – z. B. Kameramodell, Aufnahmezeitpunkt, oder GPS-Koordinaten.
 ```bash
-# Alle Metadaten einer Datei anzeigen
-exiftool 01_viadukt_abend.jpg
+# Alle Metadaten einer einzelnen Datei anzeigen
+exiftool foto.jpg
 
-# Wichtige Felder kompakt über alle Bilder ausgeben
+# Wichtige Felder kompakt für alle JPEG-Bilder im Ordner ausgeben
 exiftool -FileName -Make -Model -Artist -Software -DateTimeOriginal -GPSPosition *.jpg
 
-# GPS-Koordinaten im Dezimalformat (direkt für OSM / Google Maps)
-exiftool -n -GPSLatitude -GPSLongitude 01_viadukt_abend.jpg
+# GPS-Koordinaten im Dezimalformat ausgeben (direkt kopierbar für OSM / Google Maps)
+exiftool -n -GPSLatitude -GPSLongitude foto.jpg
+
 ```
 
-
-=== pdfinfo (PDF-Metadaten)
+=== pdfinfo & pdftotext (PDF-Metadaten & Volltext)
+Zur schnellen Analyse von Metadaten aus PDF-Dokumenten.
 ```bash
-# Metadaten eines PDFs auslesen
-pdfinfo project-report.pdf
+# Metadaten (Autor, Erstellungssoftware, Datum, Titel) eines PDFs anzeigen
+pdfinfo dokument.pdf
 
-# Alle PDFs im Ordner kompakt prüfen
-for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creator|Subject|CreationDate"; done
+# Alle PDFs im aktuellen Ordner kompakt prüfen
+for f in *.pdf; do echo "=== $f ==="; pdfinfo "$f" | grep -E "Title|Author|Creator|Producer|Subject|CreationDate"; done
+
 ```
 
+== 2. Google-Dorks (Suchoperatoren)
 
-=== Google-Dorks (Suchoperatoren)
+Suchoperatoren grenzen Ergebnisse bei Google (und weitgehend auch bei Bing/DuckDuckGo) gezielt auf bestimmte Domains, Dateitypen oder Seitenteile ein und lassen sich frei kombinieren.
 
 #table(
-  columns: (1fr, 1fr, 1fr),
+  columns: (0.85fr, 1.15fr, 1.35fr),
   table.header([#strong[Operator]], [#strong[Wirkung]], [#strong[Beispiel]]),
-  [#raw("site:")], [Auf Domain/Host einschränken], [#raw("site:p-dev97.vercel.app")],
-  [#raw("filetype:")], [Nach Dateityp filtern], [#raw("site:p-dev97.vercel.app filetype:pdf")],
-  [#raw("intitle:")], [Begriff im Seitentitel], [#raw("site:p-dev97.vercel.app intitle:Projekte")],
-  [#raw("inurl:")], [Begriff in der URL], [#raw("site:p-dev97.vercel.app inurl:blog")],
-  [#raw("\"...\"")], [Exakte Wortgruppe], [#raw("\"Homelab Pulse\" \"p-dev97\"")],
-  [#raw("-begriff")], [Begriff ausschließen], [#raw("site:p-dev97.vercel.app -Blog")],
+  [#raw("site:")], [Suche auf eine Domain/Subdomain beschränken], [#raw("site:example.org")],
+  [#raw("filetype:") / #raw("ext:")], [Nach bestimmtem Dateityp filtern], [#raw("site:example.org filetype:pdf")],
+  [#raw("intitle:")], [Begriff muss im Seitentitel vorkommen], [#raw("site:example.org intitle:Projekte")],
+  [#raw("inurl:")], [Begriff muss in der URL vorkommen], [#raw("site:example.org inurl:blog")],
+  [#raw("intext:")], [Begriff muss im Seitentext vorkommen], [#raw("site:example.org intext:Impressum")],
+  [#raw("\"...\"")], [Exakte Wortgruppe / Phrase suchen], [#raw("\"Max Mustermann\" \"Görlitz\"")],
+  [#raw("-begriff")], [Begriff oder Domain ausschließen], [#raw("site:example.org -archiv")],
+  [#raw("OR")], [Einer von mehreren Begriffen (großschreiben)], [#raw("\"Max Mustermann\" (GitHub OR GitLab)")],
+  [#raw("before:") / #raw("after:")], [Ergebnisse nach Zeitraum eingrenzen], [#raw("site:example.org before:2025-01-01")],
 )
 
+== 3. Weitere OSINT-Tools & Web-Ressourcen
 
-=== Geolokalisierung & Webarchive
-- #strong[Koordinaten prüfen:] #raw("https://www.openstreetmap.org/?mlat=51.1421&mlon=14.9927#map=16/51.1421/14.9927")
-- #strong[Karten & Straßenansicht:] Google Maps, OpenStreetMap, Mapillary (#raw("https://www.mapillary.com/app/"))
-- #strong[Historische Webseiten:] Wayback Machine (#raw("https://web.archive.org")) – URL oben eingeben und älteren Zeitstempel im Kalender wählen.
-
-#v(4pt)
-#line(length: 100%, stroke: 0.6pt + rgb("#cbd5e1"))
-#v(4pt)
-
-== 3. Gestaffelte Hinweise pro Aufgabe
-
-#emph[Nutzen Sie die Hinweise schrittweise von Stufe 1 bis Stufe 3, falls Sie hängen bleiben.] \
-
-=== Aufgabe 1 – Username-OSINT & Spurenvergleich
-- #strong[Stufe 1 (Denkanstoß):] Viele Menschen verwenden denselben Benutzernamen auf mehreren Plattformen.
-- #strong[Stufe 2 (Methode):] Führen Sie im Tool-Container #raw("sherlock hszg-troll97 --timeout 5") aus (oder nutzen Sie #raw("https://whatsmyname.app")) und prüfen Sie echte Treffer manuell im Browser (ignorieren Sie offensichtliche False Positives wie leere Foren/Cookie-Banner).
-- #strong[Stufe 3 (Konkret):] Auf #strong[Hacker News] (#raw("https://news.ycombinator.com/user?id=hszg-troll97")) existiert ein echtes Profil, dessen #raw("about")-Feld auf #raw("https://p-dev97.vercel.app") verweist.
-
-=== Aufgabe 2 – Google-Dorking & Website-Recherche
-- #strong[Stufe 1 (Denkanstoß):] Schränken Sie Google zuerst mit #raw("site:") auf die gefundene Entwickler-Domain ein.
-- #strong[Stufe 2 (Methode):] Kombinieren Sie #raw("site:p-dev97.vercel.app") mit #raw("filetype:pdf"), #raw("inurl:projects") und #raw("inurl:blog"). Prüfen Sie im Blog per Rechtsklick → #emph[Bildadresse kopieren] (oder DevTools → #emph[Netzwerk/Elemente]), von welchem Host die eingebetteten Bilder geladen werden.
-- #strong[Stufe 3 (Konkret):] Auf #raw("/projects.html") liegt das GitHub-Repo (#raw("github.com/p-dev97/homelab-pulse")). Die eingebetteten Fotos auf #raw("/blog.html") stammen von #raw("https://gallery.timexspace.de/images/...") – unter der Root-URL #raw("https://gallery.timexspace.de") finden Sie die komplette Galerie mit allen 5 Originalbildern zum Download.
-
-=== Aufgabe 3 – PDF- und Bildmetadaten
-- #strong[Stufe 1 (Denkanstoß):] Nicht alle PDFs im Repository wurden mit derselben Software erstellt – prüfen Sie jedes einzelne Dokument.
-- #strong[Stufe 2 (Methode):] Nutzen Sie #raw("pdfinfo") für alle Dateien in #raw("docs/*.pdf") und #raw("exiftool") für alle fünf Bilder von #raw("gallery.timexspace.de").
-- #strong[Stufe 3 (Konkret):] In #raw("docs/project-report.pdf") steht im Feld #raw("Author") ein vollständiger Klarname (#raw("Peter Hans Paul")). Bei den Bildern enthalten #raw("01") und #raw("04") GPS-Daten und #raw("05") einen #raw("Artist")-Tag.
-
-=== Aufgabe 4 – Geolokalisierung
-- #strong[Stufe 1 (Denkanstoß):] Schauen Sie sich bei Bildern ohne GPS-Daten Straßenschilder, Türme, Brunnen und charakteristische Kuppeln genau an.
-- #strong[Stufe 2 (Methode):] Rechnen Sie GPS-Koordinaten mit #raw("exiftool -n") in Dezimalgrad um und vergleichen Sie die Kartenposition mit dem tatsächlichen Bildinhalt.
-- #strong[Stufe 3 (Konkret):] #raw("01") = Görlitz Neiße-Viadukt (GPS stimmt); #raw("02") = Görlitz Untermarkt (Schild + Rathausturm); #raw("03") = Zittau Markt (Rathaus + Marsbrunnen); #raw("04") = visuell Dresden (Frauenkirche/Elbe), aber die EXIF-GPS-Daten zeigen nach Hamburg (#raw("Software: ExifTool 12.76") → manipuliert!).
-
-=== Aufgabe 5 – Historische Webseitenanalyse
-- #strong[Stufe 1 (Denkanstoß):] Der Blogbeitrag vom 10.02.2026 erwähnt einen „Frühjahrsputz“ – ältere Versionen der Seite könnten noch archiviert sein.
-- #strong[Stufe 2 (Methode):] Öffnen Sie #raw("https://web.archive.org") und suchen Sie nach #raw("https://p-dev97.vercel.app").
-- #strong[Stufe 3 (Konkret):] Der ältere Snapshot (Stand Juni 2024) nennt im Abschnitt „Über mich“ das damalige Alter (27), die Region Görlitz, eine Beispiel-Mail (#raw("p.paul.dev@example.invalid")) und den Verein #strong[TTC Neiße-Spin Görlitz e.V.]
-
-=== Aufgabe 6 – Abschließende Beweisquelle
-- #strong[Stufe 1 (Denkanstoß):] Suchen Sie nach dem im Webarchiv gefundenen Vereinsnamen.
-- #strong[Stufe 2 (Methode):] Öffnen Sie die Vereinswebsite (#raw("ttc-neisse-spin.vercel.app")) und prüfen Sie Turnierberichte sowie die Mannschaftsübersicht.
-- #strong[Stufe 3 (Konkret):] Im Bericht zum „Herbstturnier 2025“ und in der 2. Mannschaft wird #strong[Peter Hans Paul] (seit 2023 im Verein) explizit genannt – das bestätigt die Spur aus #raw("project-report.pdf") und der Wayback Machine.
+#table(
+  columns: (1.1fr, 1.5fr, 1.4fr),
+  table.header([#strong[Tool]], [#strong[Einsatzzweck]], [#strong[Link]]),
+  [#strong[WhatsMyName]], [Browserbasierte Username-Suche über hunderte Plattformen], [#link("https://whatsmyname.app")[#raw("whatsmyname.app")]],
+  [#strong[Google Dorks]], [Übersicht & Beispiele für Google-Suchoperatoren], [#link("https://google-dorks.com")[#raw("google-dorks.com")]],
+  [#strong[Wayback Machine]], [Historische Snapshots von Webseiten einsehen], [#link("https://web.archive.org")[#raw("web.archive.org")]],
+  [#strong[OSINT Framework]], [Interaktiver Themenbaum mit hunderten OSINT-Quellen], [#link("https://osintframework.com")[#raw("osintframework.com")]],
+)

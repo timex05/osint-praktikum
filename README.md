@@ -24,7 +24,8 @@ Praktikum für die Lehrveranstaltung **IT-Sicherheit und Datenschutz** (Bachelor
 ## Dokumente für Studierende & Lehrende (Typst)
 
 - [`docs/Aufgabenblatt.typ`](docs/Aufgabenblatt.typ) / [`docs/Aufgabenblatt.pdf`](docs/Aufgabenblatt.pdf) – Ermittlungsauftrag, Ausgangsscreenshot, 6 Aufgaben & Steckbrief-Vorlage
-- [`docs/Cheat_Sheet.typ`](docs/Cheat_Sheet.typ) / [`docs/Cheat_Sheet.pdf`](docs/Cheat_Sheet.pdf) – Befehlsreferenz & 3 gestaffelte Hinweise pro Aufgabe
+- [`docs/Cheat_Sheet.typ`](docs/Cheat_Sheet.typ) / [`docs/Cheat_Sheet.pdf`](docs/Cheat_Sheet.pdf) – Tool-Referenz (Sherlock, ExifTool, pdfinfo), Google-Dorks & weiterführende OSINT-Links
+- [`docs/Loesungshinweise.typ`](docs/Loesungshinweise.typ) / [`docs/Loesungshinweise.pdf`](docs/Loesungshinweise.pdf) – 3 gestaffelte Lösungshinweise pro Aufgabe
 - `docs/Musterloesung.typ` / `.pdf` & `organizer-private/character.json` – **Nur lokal (per `.gitignore` nicht im öffentlichen Repo!)**
 - [`scripts/build-docs.sh`](scripts/build-docs.sh) – Kompiliert alle `.typ`-Dateien direkt mit `typst compile` zu PDFs
 - [`scripts/loesungsskript.sh`](scripts/loesungsskript.sh) – Reproduzierbares Lösungsskript für Lehrende

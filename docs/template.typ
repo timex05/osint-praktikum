@@ -95,6 +95,56 @@
   v(4pt)
 }
 
+#let pdf_field(name, height: 20pt, multiline: false) = {
+  layout(size => {
+    let w = size.width.pt()
+    let h = height.pt()
+    block(
+      width: 100%,
+      height: height,
+      inset: 0pt,
+      outset: 0pt,
+      fill: rgb("#f8fafc"),
+      stroke: 0.5pt + rgb("#cbd5e1"),
+      radius: 2pt,
+      context {
+        let pos = here().position()
+        [#metadata((
+          name: name,
+          page: pos.page,
+          x: pos.x.pt(),
+          y: pos.y.pt(),
+          w: w,
+          h: h,
+          multiline: multiline,
+        )) <pdf-field>]
+      },
+    )
+  })
+}
+
+#let answer_field(name, height: 22pt, multiline: false) = {
+  v(3pt)
+  pdf_field(name, height: height, multiline: multiline)
+  v(3pt)
+}
+
+#let inline_field(label_text, name, height: 18pt) = {
+  v(2pt)
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 6pt,
+    align: horizon,
+    [#label_text],
+    pdf_field(name, height: height, multiline: false),
+  )
+  v(2pt)
+}
+
+#let cell_field(name, height: 18pt, multiline: false) = {
+  table.cell(inset: 2.5pt)[#pdf_field(name, height: height, multiline: multiline)]
+}
+
 #let callout(body) = {
   block(
     width: 100%,
